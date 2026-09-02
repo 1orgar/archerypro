@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archery Suite — World Archery Professional Suite</title>
+  <script>
+    // Intelligent auto-redirect based on navigator language or saved preference
+    const savedLang = localStorage.getItem('archery_lang');
+    const browserLang = (navigator.language || navigator.userLanguage || 'ru').toLowerCase();
+    
+    if (savedLang === 'en' || (!savedLang && browserLang.startsWith('en'))) {
+      window.location.replace('en/');
+    } else {
+      window.location.replace('ru/');
+    }
+  </script>
+</head>
+<body style="background:#08090C;color:#FFFFFF;font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;">
+  <div>
+    <h1 style="color:#FFD700;font-size:32px;letter-spacing:1px;margin-bottom:8px;">ARCHERY <span style="color:#FFF;">SUITE</span></h1>
+    <p style="color:#94A3B8;margin-bottom:24px;">World Archery Professional Suite</p>
+    <div style="display:flex;gap:16px;justify-content:center;">
+      <a href="ru/" style="padding:10px 22px;background:#FFD700;color:#08090C;font-weight:bold;text-decoration:none;border-radius:8px;">Русская версия (RU)</a>
+      <a href="en/" style="padding:10px 22px;background:rgba(255,255,255,0.1);color:#FFF;font-weight:bold;text-decoration:none;border-radius:8px;border:1px solid rgba(255,255,255,0.2);">English Version (EN)</a>
+    </div>
+  </div>
+</body>
+</html>
