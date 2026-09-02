@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /ru/support/
+Disallow: /ru/support
+Disallow: /en/support/
+Disallow: /en/support
+Disallow: /archerypro/ru/support/
+Disallow: /archerypro/ru/support
+Disallow: /archerypro/en/support/
+Disallow: /archerypro/en/support
+Allow: /
