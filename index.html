@@ -3,26 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Archery Suite — World Archery Professional Suite</title>
+  <title>ArcheryPro — Загрузка...</title>
   <script>
-    // Intelligent auto-redirect based on navigator language or saved preference
-    const savedLang = localStorage.getItem('archery_lang');
-    const browserLang = (navigator.language || navigator.userLanguage || 'ru').toLowerCase();
-    
-    if (savedLang === 'en' || (!savedLang && browserLang.startsWith('en'))) {
-      window.location.replace('en/');
-    } else {
-      window.location.replace('ru/');
-    }
+    (function() {
+      // Robust GitHub Pages subpath resolver
+      var path = window.location.pathname;
+      if (!path.endsWith('/')) {
+        path += '/';
+      }
+      
+      var savedLang = localStorage.getItem('archery_lang');
+      var browserLang = (navigator.language || navigator.userLanguage || 'ru').toLowerCase();
+      var targetLang = (savedLang === 'en' || (!savedLang && browserLang.startsWith('en'))) ? 'en/' : 'ru/';
+      
+      window.location.replace(path + targetLang);
+    })();
   </script>
 </head>
-<body style="background:#08090C;color:#FFFFFF;font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;">
+<body style="background:#0A0D14;color:#FFFFFF;font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;">
   <div>
-    <h1 style="color:#FFD700;font-size:32px;letter-spacing:1px;margin-bottom:8px;">ARCHERY <span style="color:#FFF;">SUITE</span></h1>
-    <p style="color:#94A3B8;margin-bottom:24px;">World Archery Professional Suite</p>
-    <div style="display:flex;gap:16px;justify-content:center;">
-      <a href="ru/" style="padding:10px 22px;background:#FFD700;color:#08090C;font-weight:bold;text-decoration:none;border-radius:8px;">Русская версия (RU)</a>
-      <a href="en/" style="padding:10px 22px;background:rgba(255,255,255,0.1);color:#FFF;font-weight:bold;text-decoration:none;border-radius:8px;border:1px solid rgba(255,255,255,0.2);">English Version (EN)</a>
+    <h1 style="color:#FFCC00;font-size:32px;letter-spacing:-0.02em;margin-bottom:8px;">Archery<span style="color:#FFF;">Pro</span></h1>
+    <p style="color:#94A3B8;margin-bottom:24px;">Загрузка приложения...</p>
+    <div style="display:flex;gap:12px;justify-content:center;">
+      <a href="ru/" style="padding:10px 20px;background:#FFCC00;color:#0A0D14;font-weight:700;text-decoration:none;border-radius:20px;">Русский (RU)</a>
+      <a href="en/" style="padding:10px 20px;background:rgba(255,255,255,0.1);color:#FFF;font-weight:700;text-decoration:none;border-radius:20px;border:1px solid rgba(255,255,255,0.2);">English (EN)</a>
     </div>
   </div>
 </body>
