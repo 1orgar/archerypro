@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поддержка — ArcheryPro</title>
+  <meta name="description" content="Служба поддержки пользователей приложений ArcheryPro и ArcheryWatch. Ответы на частые вопросы и связь с разработчиком.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="icon" href="../../app-icon.png">
+  
+  <style>
+    .support-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      backdrop-filter: blur(16px);
+      margin-bottom: 40px;
+    }
+    
+    .contact-box {
+      background: rgba(10, 13, 20, 0.6);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 28px 0;
+    }
+    
+    .contact-email {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ring-cyan);
+      text-decoration: none;
+    }
+    
+    .contact-email:hover {
+      text-decoration: underline;
+    }
+    
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    
+    .faq-item {
+      background: rgba(10, 13, 20, 0.4);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+    }
+    
+    .faq-question {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    
+    .faq-answer {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      transition: color 0.2s ease;
+    }
+    
+    .back-link:hover {
+      color: var(--ring-gold);
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient background glows -->
+  <div class="glow-bg">
+    <div class="glow-cyan"></div>
+    <div class="glow-red"></div>
+    <div class="glow-gold"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="../" class="logo-link">
+        <img src="../../app-icon.png" alt="ArcheryPro" class="logo-icon">
+        <span class="logo-text">Archery<span>Pro</span></span>
+      </a>
+
+      <div class="header-right">
+        <div class="lang-switch">
+          <a href="../support/" class="active">RU</a>
+          <a href="../../en/support/">EN</a>
+        </div>
+        <a href="../" class="btn-download">
+          <span>На главную</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Support Content -->
+  <main class="container" style="padding-top: 50px; padding-bottom: 70px; max-width: 860px;">
+    <a href="../" class="back-link">
+      ← Вернуться на главную
+    </a>
+
+    <div class="support-card">
+      <div class="hero-pill">
+        <span>💬</span> Служба поддержки
+      </div>
+
+      <h1 class="hero-title" style="font-size: 2.4rem; text-align: left; margin-bottom: 12px;">
+        Поддержка пользователей
+      </h1>
+
+      <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6;">
+        Если у вас возникли вопросы по работе приложений <strong>ArcheryPro</strong> (iPhone/iPad) или <strong>ArcheryWatch</strong> (Apple Watch), предложения по новым функциям или сообщения об ошибках — напишите напрямую разработчику:
+      </p>
+
+      <div class="contact-box">
+        <div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">
+            Email разработчика:
+          </div>
+          <a href="mailto:kirillsholokhov22@gmail.com" class="contact-email">
+            kirillsholokhov22@gmail.com
+          </a>
+        </div>
+
+        <a href="mailto:kirillsholokhov22@gmail.com?subject=ArcheryPro%20Support" class="btn-primary-lg" style="padding: 10px 22px; font-size: 0.95rem;">
+          <span>Написать письмо</span>
+        </a>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;">Часто задаваемые вопросы</h2>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">Ответы на популярные вопросы о работе приложений:</p>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 class="faq-question">Как работает синхронизация между iPhone и Apple Watch?</h3>
+            <p class="faq-answer">
+              Синхронизация происходит автоматически через Apple Watch Connectivity и личный iCloud. Все серии, записанные на часах, сразу же отображаются в приложении на iPhone, как только устройства окажутся в зоне связи.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">Нужен ли интернет на стрельбище?</h3>
+            <p class="faq-answer">
+              Нет, оба приложения полностью автономны и работают без подключения к интернету. Все данные сохраняются локально на устройстве и синхронизируются с облаком при появлении сети.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">Как включить калибровку автоподсчета выстрелов на часах?</h3>
+            <p class="faq-answer">
+              В приложении ArcheryWatch на часах откройте экран «Калибровка выстрела» и выполните 3 тестовых выстрела. Алгоритм зафиксирует динамику натяжения и спуска под вашу технику.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question">Куда сохраняются данные о тренировках?</h3>
+            <p class="faq-answer">
+              Все данные сохраняются в вашей личной базе данных SwiftData и синхронизируются исключительно через ваш защищенный аккаунт Apple iCloud. Приложение не отправляет данные на сторонние серверы.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 ArcheryPro. Все права защищены. Поддержка: <a href="mailto:kirillsholokhov22@gmail.com" style="color: var(--ring-gold); text-decoration: none;">kirillsholokhov22@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

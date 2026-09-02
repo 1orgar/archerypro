@@ -26,6 +26,10 @@ const server = http.createServer((req, res) => {
     reqUrl = '/ru/index.html';
   } else if (reqUrl === '/en' || reqUrl === '/en/') {
     reqUrl = '/en/index.html';
+  } else if (reqUrl === '/ru/support' || reqUrl === '/ru/support/') {
+    reqUrl = '/ru/support/index.html';
+  } else if (reqUrl === '/en/support' || reqUrl === '/en/support/') {
+    reqUrl = '/en/support/index.html';
   }
 
   let filePath = path.join(PUBLIC_DIR, reqUrl);
