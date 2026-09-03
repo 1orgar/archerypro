@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Политика конфиденциальности — ArcheryPro</title>
+  <meta name="description" content="Политика конфиденциальности приложений ArcheryPro и ArcheryWatch. Защита персональных данных, HealthKit и локальное хранение iCloud.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="icon" href="../../app-icon.png">
+  
+  <style>
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      backdrop-filter: blur(16px);
+      margin-bottom: 40px;
+    }
+    
+    .policy-section {
+      margin-bottom: 32px;
+    }
+    
+    .policy-section h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .policy-section p, .policy-section li {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+    
+    .policy-section ul {
+      margin: 12px 0 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .policy-highlight {
+      background: rgba(10, 13, 20, 0.6);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 20px 0;
+      border-left: 3px solid var(--ring-cyan);
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      transition: color 0.2s ease;
+    }
+    
+    .back-link:hover {
+      color: var(--ring-gold);
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient background glows -->
+  <div class="glow-bg">
+    <div class="glow-cyan"></div>
+    <div class="glow-red"></div>
+    <div class="glow-gold"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="../" class="logo-link">
+        <img src="../../app-icon.png" alt="ArcheryPro" class="logo-icon">
+        <span class="logo-text">Archery<span>Pro</span></span>
+      </a>
+
+      <div class="header-right">
+        <div class="lang-switch">
+          <a href="../privacy/" class="active">RU</a>
+          <a href="../../en/privacy/">EN</a>
+        </div>
+        <a href="../" class="btn-download">
+          <span>На главную</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" style="padding-top: 50px; padding-bottom: 70px; max-width: 880px;">
+    <a href="../" class="back-link">
+      ← Вернуться на главную
+    </a>
+
+    <div class="policy-card">
+      <div class="hero-pill">
+        <span>🛡️</span> Защита данных
+      </div>
+
+      <h1 class="hero-title" style="font-size: 2.4rem; text-align: left; margin-bottom: 8px;">
+        Политика конфиденциальности
+      </h1>
+      
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 28px;">
+        Дата последнего обновления: 3 сентября 2026 г.
+      </p>
+
+      <div class="policy-highlight">
+        <strong style="color: var(--text-primary); font-size: 1.05rem;">Главный принцип: Ваша приватность полностью защищена.</strong>
+        <p style="margin-top: 6px; margin-bottom: 0;">
+          Приложения <strong>ArcheryPro</strong> и <strong>ArcheryWatch</strong> построены по принципу <em>Offline-First</em>. Мы не собираем, не отслеживаем, не храним на собственных серверах и никому не передаем ваши личные данные, историю выстрелов, геопозицию или биометрию.
+        </p>
+      </div>
+
+      <div class="policy-section">
+        <h2>1. Хранение данных и Apple iCloud</h2>
+        <p>
+          Все ваши данные (тренировки, серии, координаты пробоин на мишени, параметры луков, наборы стрел и метки прицела) сохраняются локально на вашем устройстве с использованием защищенного фреймворка <strong>SwiftData</strong>.
+        </p>
+        <p>
+          Синхронизация между вашими устройствами (iPhone, iPad, Apple Watch) осуществляется исключительно через вашу персональную учетную запись <strong>Apple iCloud (CloudKit)</strong>. Разработчик приложения не имеет доступа к вашему хранилищу iCloud и не может просматривать или экспортировать ваши данные.
+        </p>
+      </div>
+
+      <div class="policy-section">
+        <h2>2. Данные о здоровье и активности (HealthKit)</h2>
+        <p>
+          Приложение <strong>ArcheryWatch</strong> запрашивает разрешение на доступ к Apple HealthKit для:
+        </p>
+        <ul>
+          <li>Записи сессий тренировок по стрельбе из лука (Archery Workout) в системное приложение «Здоровье».</li>
+          <li>Отображения текущего пульса и подсчета сожженных активных калорий во время стрельбы.</li>
+        </ul>
+        <p>
+          Данные HealthKit обрабатываются строго на вашем устройстве, никогда не используются в маркетинговых или рекламных целях и не передаются третьим лицам.
+        </p>
+      </div>
+
+      <div class="policy-section">
+        <h2>3. Анализ биомеханики выстрела (CoreMotion)</h2>
+        <p>
+          Приложение для Apple Watch использует встроенные датчики движения (акселерометр и гироскоп) для автоматической детекции выстрелов и анализа стабильности руки в фазе прицеливания. Обработка сигналов движения выполняется локально в реальном времени. Сырые данные акселерометра не сохраняются во внешних базах и не покидают устройство.
+        </p>
+      </div>
+
+      <div class="policy-section">
+        <h2>4. Разрешения устройства</h2>
+        <ul>
+          <li><strong>Камера и Фотопленка:</strong> используются исключительно по вашему запросу для фотосъемки мишеней, инвентаря и сохранения сформированных карточек результатов тренировки в медиатеку.</li>
+          <li><strong>Геолокация:</strong> используется только во время использования приложения для определения координат тиров и отображения ближайших площадок на карте.</li>
+          <li><strong>Локальная сеть (Bonjour):</strong> используется для прямого локального подключения планшетов рубежа к судейскому серверу без выхода в глобальный интернет.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h2>5. Аналитика и трекинг</h2>
+        <p>
+          Мы не используем сторонние рекламные SDK, трекеры поведения (вроде Google Analytics, Facebook SDK) или идентификаторы рекламы (IDFA). Приложение полностью свободно от сторонней рекламы.
+        </p>
+      </div>
+
+      <div class="policy-section">
+        <h2>6. Контакты</h2>
+        <p>
+          Если у вас есть вопросы касательно политики конфиденциальности или работы приложения, вы можете связаться с разработчиком по электронной почте:
+        </p>
+        <p style="margin-top: 10px;">
+          <a href="mailto:kirillsholokhov22@gmail.com" style="color: var(--ring-cyan); font-family: var(--font-mono); font-weight: 700; text-decoration: none;">
+            kirillsholokhov22@gmail.com
+          </a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <p>© 2026 ArcheryPro. Все права защищены.</p>
+      <div style="display: flex; gap: 18px;">
+        <a href="../support/" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Поддержка</a>
+        <a href="../privacy/" style="color: var(--ring-gold); text-decoration: none; font-size: 0.9rem; font-weight: 600;">Конфиденциальность</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — ArcheryPro</title>
+  <meta name="description" content="Privacy Policy for ArcheryPro and ArcheryWatch. Offline-first architecture, HealthKit compliance, and private iCloud data storage.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="icon" href="../../app-icon.png">
+  
+  <style>
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      backdrop-filter: blur(16px);
+      margin-bottom: 40px;
+    }
+    
+    .policy-section {
+      margin-bottom: 32px;
+    }
+    
+    .policy-section h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .policy-section p, .policy-section li {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+    
+    .policy-section ul {
+      margin: 12px 0 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .policy-highlight {
+      background: rgba(10, 13, 20, 0.6);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin: 20px 0;
+      border-left: 3px solid var(--ring-cyan);
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      transition: color 0.2s ease;
+    }
+    
+    .back-link:hover {
+      color: var(--ring-gold);
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient background glows -->
+  <div class="glow-bg">
+    <div class="glow-cyan"></div>
+    <div class="glow-red"></div>
+    <div class="glow-gold"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="../" class="logo-link">
+        <img src="../../app-icon.png" alt="ArcheryPro" class="logo-icon">
+        <span class="logo-text">Archery<span>Pro</span></span>
+      </a>
+
+      <div class="header-right">
+        <div class="lang-switch">
+          <a href="../../ru/privacy/">RU</a>
+          <a href="../privacy/" class="active">EN</a>
+        </div>
+        <a href="../" class="btn-download">
+          <span>Home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" style="padding-top: 50px; padding-bottom: 70px; max-width: 880px;">
+    <a href="../" class="back-link">
+      ← Back to Home
+    </a>
+
+    <div class="policy-card">
+      <div class="hero-pill">
+        <span>🛡️</span> Privacy First
+      </div>
+
+      <h1 class="hero-title" style="font-size: 2.4rem; text-align: left; margin-bottom: 8px;">
+        Privacy Policy
+      </h1>
+      
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 28px;">
+        Last updated: September 3, 2026
+      </p>
+
+      <div class="policy-highlight">
+        <strong style="color: var(--text-primary); font-size: 1.05rem;">Core Principle: Your privacy is strictly protected.</strong>
+        <p style="margin-top: 6px; margin-bottom: 0;">
+          <strong>ArcheryPro</strong> and <strong>ArcheryWatch</strong> are built on an <em>Offline-First</em> architecture. We do not collect, monitor, store on external servers, or sell any of your personal identity data, shot history, location coordinates, or biometric information.
+        </p>
+      </div>
+
+      <div class="policy-section">
+        <h2>1. Data Storage and Apple iCloud</h2>
+        <p>
+          All your records (shooting sessions, ends, millimeter arrow hit coordinates, bow configurations, arrow sets, and sight marks) are stored locally on your device using Apple's <strong>SwiftData</strong> framework.
+        </p>
+        <p>
+          Multi-device synchronization (iPhone, iPad, Apple Watch) is handled exclusively through your private <strong>Apple iCloud (CloudKit)</strong> container. The developer has zero access to your iCloud database and cannot read or export your data.
+        </p>
+      </div>
+
+      <div class="policy-section">
+        <h2>2. Health & Activity Data (HealthKit)</h2>
+        <p>
+          The <strong>ArcheryWatch</strong> companion app requests access to Apple HealthKit to:
+        </p>
+        <ul>
+          <li>Record Archery workout sessions to the Apple Health app.</li>
+          <li>Display live heart rate and compute active calories burned during training.</li>
+        </ul>
+        <p>
+          HealthKit data is processed solely on your device, is never used for advertising or tracking, and is never shared with third parties.
+        </p>
+      </div>
+
+      <div class="policy-section">
+        <h2>3. Biomechanics & Motion Analysis (CoreMotion)</h2>
+        <p>
+          ArcheryWatch uses watchOS motion sensors (accelerometer and gyroscope) to detect shots automatically and calculate arm stability during the aiming phase. Motion signal processing occurs in real time directly on the Apple Watch. Raw sensor data is not stored in external repositories and never leaves your device.
+        </p>
+      </div>
+
+      <div class="policy-section">
+        <h2>4. Device Permissions</h2>
+        <ul>
+          <li><strong>Camera and Photo Library:</strong> Used solely upon your explicit action to take photos of targets/equipment and save generated high-res scorecards to your camera roll.</li>
+          <li><strong>Location:</strong> Used only when the app is active to help locate archery ranges and show coordinates on Apple Maps.</li>
+          <li><strong>Local Network (Bonjour):</strong> Used to establish a direct local target tablet connection to the referee tournament server without internet routing.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h2>5. Analytics and Tracking</h2>
+        <p>
+          We do not integrate any third-party tracking frameworks (such as Google Analytics or Facebook SDK) and do not use the Advertising Identifier (IDFA). The application is 100% ad-free.
+        </p>
+      </div>
+
+      <div class="policy-section">
+        <h2>6. Contact</h2>
+        <p>
+          If you have any questions or inquiries regarding this Privacy Policy or your data, please reach out directly:
+        </p>
+        <p style="margin-top: 10px;">
+          <a href="mailto:kirillsholokhov22@gmail.com" style="color: var(--ring-cyan); font-family: var(--font-mono); font-weight: 700; text-decoration: none;">
+            kirillsholokhov22@gmail.com
+          </a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <p>© 2026 ArcheryPro. All rights reserved.</p>
+      <div style="display: flex; gap: 18px;">
+        <a href="../support/" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">Support</a>
+        <a href="../privacy/" style="color: var(--ring-gold); text-decoration: none; font-size: 0.9rem; font-weight: 600;">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

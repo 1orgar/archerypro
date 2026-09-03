@@ -30,6 +30,10 @@ const server = http.createServer((req, res) => {
     reqUrl = '/ru/support/index.html';
   } else if (reqUrl === '/en/support' || reqUrl === '/en/support/') {
     reqUrl = '/en/support/index.html';
+  } else if (reqUrl === '/ru/privacy' || reqUrl === '/ru/privacy/') {
+    reqUrl = '/ru/privacy/index.html';
+  } else if (reqUrl === '/en/privacy' || reqUrl === '/en/privacy/') {
+    reqUrl = '/en/privacy/index.html';
   }
 
   let filePath = path.join(PUBLIC_DIR, reqUrl);
