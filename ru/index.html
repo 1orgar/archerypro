@@ -3,36 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ArcheryPro — Дневник лучника для iPhone и Apple Watch</title>
-  <meta name="description" content="Удобный и точный дневник стрельбы из лука для iPhone, iPad и Apple Watch: векторные мишени с лупой, расчет СТП и кучности, автоподсчет выстрелов.">
-  
+  <title>ArcheryPro — World Archery Дневник, Баллистика и 200 Гц SCATT на Apple Watch</title>
+  <meta name="description" content="Профессиональная 100% оффлайн экосистема стрельбы из лука для iPhone, iPad и Apple Watch: мишени World Archery с лупой 2.8x, разряды ЕВСК (III–МСМК), 200 Гц трек мушки в MOA, светофор со свистками и лента прицела 10–90 м.">
+
+  <!-- OpenGraph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ArcheryPro 1.1 — World Archery Suite & 200 Гц Биомеханика">
+  <meta property="og:description" content="Векторные мишени WA с лупой 2.8x, авторасчёт разрядов ЕВСК, 200 Гц SCATT-трек мушки на Apple Watch, светофор рубежа и параболическая баллистика 10–90 м. 100% Offline.">
+  <meta property="og:image" content="https://1orgar.github.io/archerypro/assets/og-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../app-icon.png">
 </head>
 <body>
-  <!-- Ambient background glows matching app icon colors -->
+  <!-- Ambient World Archery ring glows -->
   <div class="glow-bg">
     <div class="glow-cyan"></div>
     <div class="glow-red"></div>
     <div class="glow-gold"></div>
   </div>
 
-  <!-- Header -->
+  <!-- Sticky Header -->
   <header class="header">
     <div class="container header-inner">
       <a href="#" class="logo-link">
         <img src="../app-icon.png" alt="ArcheryPro" class="logo-icon">
         <span class="logo-text">Archery<span>Pro</span></span>
+        <span class="version-chip">v1.1</span>
       </a>
 
+      <nav class="nav-links">
+        <a href="#screens">Экраны</a>
+        <a href="#interactive">Живая мишень</a>
+        <a href="#scatt-lab">200 Гц SCATT</a>
+        <a href="#line-tools">Светофор & Прицел</a>
+        <a href="#roadmap">AI Роадмап</a>
+      </nav>
+
       <div class="header-right">
+        <a href="https://github.com/1orgar/archerypro-ios" target="_blank" rel="noopener" class="btn-github-nav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
         <div class="lang-switch">
-          <a href="../ru/" class="active">RU</a>
-          <a href="../en/">EN</a>
+          <a href="../ru/" class="active" onclick="localStorage.setItem('archery_lang','ru')">RU</a>
+          <a href="../en/" onclick="localStorage.setItem('archery_lang','en')">EN</a>
         </div>
         <a href="#download" class="btn-download">
           <span>App Store</span>
@@ -41,133 +61,186 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- HERO STAGE -->
   <section class="hero">
+    <svg class="hero-radar-rings" viewBox="0 0 800 800" aria-hidden="true">
+      <circle cx="400" cy="400" r="140" stroke="rgba(255,214,10,0.22)" stroke-width="1"/>
+      <circle cx="400" cy="400" r="240" stroke="rgba(255,55,95,0.18)" stroke-width="1"/>
+      <circle cx="400" cy="400" r="350" stroke="rgba(0,210,255,0.16)" stroke-width="1"/>
+    </svg>
+
     <div class="container">
       <div class="hero-pill">
-        <span>🏹</span> Дневник лучника
+        <span class="pulse-dot"></span>
+        <span>World Archery Suite 1.1 · iPhone · iPad Split-View · Apple Watch 200 Гц</span>
       </div>
 
       <h1 class="hero-title">
-        Стреляй точнее.<br>
-        <span class="gradient-title">Считай проще.</span>
+        Олимпийская баллистика<br>
+        <span class="gradient-title">и 200 Гц SCATT на запястье.</span>
       </h1>
 
       <p class="hero-desc">
-        Удобный дневник тренировок по стрельбе из лука для iPhone, iPad и Apple Watch. Векторные мишени с лупой, расчет СТП и кучности, автоподсчет выстрелов и учет инвентаря.
+        Профессиональный дневник лучника, калькулятор ленты прицела 10–90 м и биомеханическая лаборатория на Apple Watch. Официальные раунды WA / FITA 1440 / Vegas 300, авторасчёт разрядов ЕВСК (III → МСМК), светофор рубежа со свистками и 100% оффлайн-приватность.
       </p>
 
       <div class="hero-cta-row">
         <a href="#download" class="btn-primary-lg">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.62-.75 1.04-1.8 0.92-2.84-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.73.99.08 2.02-.49 2.65-1.24z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.62-.75 1.04-1.8 0.92-2.84-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.73.99.08 2.02-.49 2.65-1.24z"/></svg>
           <span>Загрузить в App Store</span>
         </a>
         <a href="#interactive" class="btn-secondary-lg">
-          <span>Попробовать мишень</span>
+          <span>🎯 Интерактивный тир</span>
+        </a>
+        <a href="#scatt-lab" class="btn-secondary-lg">
+          <span>📈 Демо 200 Гц SCATT</span>
         </a>
       </div>
+
+      <!-- 3-Device Titanium Hardware Stage -->
+      <div class="hero-stage-wrap">
+        <div class="hud-chip hud-chip-1">
+          <span>⌚️</span>
+          <div>
+            200 Гц SCATT Aim Trace
+            <span class="hud-sub">1.3 MOA • Cant +0.4° • ЧСС 79→71</span>
+          </div>
+        </div>
+
+        <div class="hud-chip hud-chip-2">
+          <span>🏅</span>
+          <div>
+            Норматив ЕВСК: МСМК
+            <span class="hud-sub">WA 720 (70м) • 707 / 720 • 63×10</span>
+          </div>
+        </div>
+
+        <div class="hud-chip hud-chip-3">
+          <span>🔒</span>
+          <div>
+            100% Offline & Swift 6
+            <span class="hud-sub">0 облаков • JSON Бэкап • A4 PDF</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="device-watch hero-watch">
+            <img src="../assets/screens/ru/watch-scatt.jpg" width="380" height="453" fetchpriority="high" alt="ArcheryWatch 200 Гц SCATT трек мушки">
+          </div>
+
+          <div class="device-iphone hero-iphone">
+            <img src="../assets/screens/ru/iphone-loupe.jpg" width="760" height="1651" fetchpriority="high" alt="ArcheryPro оптическая лупа 2.8x на мишени WA">
+          </div>
+
+          <div class="device-ipad">
+            <img src="../assets/screens/ru/ipad-summary.jpg" width="825" height="1100" fetchpriority="high" alt="ArcheryPro сводка квалификации МСМК на iPad Pro 13">
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetry Stats Strip -->
+      <div class="stats-strip">
+        <div class="stat-tile">
+          <div class="stat-number stat-cyan">200 Гц</div>
+          <div class="stat-caption">Частота IMU-трека мушки и детекции срыва на Apple Watch</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-number stat-gold">0.1 мм</div>
+          <div class="stat-caption">Точность векторного расчёта СТП, R95 и спорного габарита</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-number stat-red">10–90 м</div>
+          <div class="stat-caption">Параболическая лента прицела и таблица Barebow по 2 меткам</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-number stat-green">0 байт</div>
+          <div class="stat-caption">Передачи в облако — 100% локальная база SwiftData без подписок</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Applications Section -->
-  <section class="apps-section">
+  <!-- INTERACTIVE REAL SIMULATOR SCREEN SHOWCASE -->
+  <section class="section-block" id="screens">
     <div class="container">
       <div class="section-heading">
-        <h2>Два приложения. Одна цель.</h2>
-        <p>Все необходимые инструменты на телефоне и часах без лишней сложности.</p>
+        <span class="eyebrow">Реальные экраны iOS & watchOS</span>
+        <h2>Шесть профессиональных инструментов в одном приложении</h2>
+        <p>Переключайте режимы, чтобы рассмотреть синхронную работу iPhone и Apple Watch на рубеже.</p>
       </div>
 
-      <div class="apps-grid">
-        <!-- iPhone App Card -->
-        <div class="app-card">
-          <span class="card-tag tag-cyan">iPhone & iPad</span>
-          <h3>ArcheryPro</h3>
-          <p class="card-subtitle">Персональный дневник тренировок и аналитика выстрелов</p>
+      <div class="showcase-tabs">
+        <button class="showcase-tab active" data-tab="loupe">🎯 Лупа 2.8x & CV</button>
+        <button class="showcase-tab" data-tab="scatt">📈 200 Гц SCATT & ЕВСК</button>
+        <button class="showcase-tab" data-tab="hrv">❤️ Готовность ВСР</button>
+        <button class="showcase-tab" data-tab="duel">🚦 Светофор & Дуэли</button>
+        <button class="showcase-tab" data-tab="tuning">🏹 Паспорт лука & #1..#12</button>
+        <button class="showcase-tab" data-tab="ballistics">📐 Баллистика 10–90м</button>
+      </div>
 
-          <ul class="feature-list">
-            <li>
-              <span class="feat-icon">🔍</span>
-              <div><strong>Векторные мишени WA и лупа 2.8x:</strong> WA 122/80/60/40 см и Field, реальное сечение древка в лупе, CV-распознавание пробоин по фото и тепловая карта.</div>
-            </li>
-            <li>
-              <span class="feat-icon">🏅</span>
-              <div><strong>Раунды WA / FITA 1440 и ЕВСК:</strong> Полная поддержка WA 720, FITA 1440, Vegas 300, WA 18м/25м с автоматическим расчетом разрядов (III → МСМК).</div>
-            </li>
-            <li>
-              <span class="feat-icon">📐</span>
-              <div><strong>СТП, R95 и лента прицела 10–90м:</strong> Поправки в кликах, параболическая баллистика прицела, таблица перехватов Barebow и поиск отрывных стрел #1..#12.</div>
-            </li>
-            <li>
-              <span class="feat-icon">🚦</span>
-              <div><strong>Светофор рубежа и спарринги:</strong> Официальный таймер WA (120/240/20/30 с, линии AB/CD) со свистками судьи и тренажер олимпийских дуэлей «Ghost Duel».</div>
-            </li>
-            <li>
-              <span class="feat-icon">📍</span>
-              <div><strong>Паспорт лука и карта тиров:</strong> База, тиллер, плунжер, FOC %, кинетическая энергия стрелы, счетчик износа тетивы и каталог стрельбищ.</div>
-            </li>
-            <li>
-              <span class="feat-icon">📄</span>
-              <div><strong>100% офлайн, JSON и печатный PDF:</strong> Полный локальный бэкап базы, экспорт CSV, карточки соцсетей и печать официальных карточек WA (A4 PDF).</div>
-            </li>
+      <div class="showcase-panel">
+        <div class="showcase-copy">
+          <span class="card-tag tag-cyan" id="showcaseTag">ВЕКТОРНЫЙ КАНВАС И ЛУПА 2.8X</span>
+          <h3 id="showcaseTitle">Субмиллиметровая точность без перекрытия пальцем</h3>
+          <p id="showcaseDesc">Анти-клип лупа 2.8x показывает реальный диаметр вашего древка и соседние стрелы внутри сетки прицела, автоматически фиксируя спорные габариты на всех официальных мишенях WA, Vegas и Field.</p>
+          <ul class="showcase-bullets" id="showcaseBullets">
+            <li>Перетаскивание любой поставленной стрелы, зум 4.5x и тепловая карта KDE Heatmap</li>
+            <li>Распознавание пробоин по фотографии мишени (Computer Vision) прямо на устройстве</li>
+            <li>Лупа со смещением 45°, ввод колесиком Digital Crown и жестом Double Tap на часах</li>
           </ul>
         </div>
 
-        <!-- Apple Watch Card -->
-        <div class="app-card">
-          <span class="card-tag tag-red">Apple Watch</span>
-          <h3>ArcheryWatch</h3>
-          <p class="card-subtitle">Ввод очков, биомеханика и автоподсчет выстрелов на запястье</p>
-
-          <ul class="feature-list">
-            <li>
-              <span class="feat-icon">⌚️</span>
-              <div><strong>Digital Crown, Double Tap и лупа 45°:</strong> Ввод очков одной рукой на рубеже колесиком часов, двойным касанием пальцев или на векторной мишени.</div>
-            </li>
-            <li>
-              <span class="feat-icon">📈</span>
-              <div><strong>200 Гц SCATT-трек мушки в MOA:</strong> Траектория удержания за 1.2 с до выпуска, диагностика срыва/провала упора и живой угол завала лука (°).</div>
-            </li>
-            <li>
-              <span class="feat-icon">🎯</span>
-              <div><strong>Умный фильтр шагов:</strong> Распознавание фаз выстрела CoreMotion с автоматической блокировкой ложных срабатываний при походе к щиту.</div>
-            </li>
-            <li>
-              <span class="feat-icon">🫁</span>
-              <div><strong>Таймер WA и дыхательный пейсер:</strong> Наручный стрелковый таймер 120/240/20 с и тактильный метроном дыхания 0.1 Гц для сброса пульса.</div>
-            </li>
-            <li>
-              <span class="feat-icon">❤️</span>
-              <div><strong>Apple Здоровье и ВСР (HRV):</strong> Индекс готовности ЦНС к стрельбе, кардио-децелерация перед выпуском, калории с учетом фунтажа лука и дистанция.</div>
-            </li>
-            <li>
-              <span class="feat-icon">📲</span>
-              <div><strong>Старт в 1 тап без телефона:</strong> Полная автономность с защитой от перезагрузки часов и прямая синхронизация с iPhone по WatchConnectivity.</div>
-            </li>
-          </ul>
+        <div class="showcase-devices">
+          <div class="device-watch">
+            <img id="showcaseWatchImg" src="../assets/screens/ru/watch-loupe.jpg" width="380" height="453" loading="lazy" alt="Экран Apple Watch">
+          </div>
+          <div class="device-iphone">
+            <img id="showcasePhoneImg" src="../assets/screens/ru/iphone-loupe.jpg" width="760" height="1651" loading="lazy" alt="Экран iPhone">
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Target Demo Section -->
+  <!-- INTERACTIVE LAB 1: WORLD ARCHERY VECTOR TARGET STUDIO 2.0 -->
   <section class="target-section" id="interactive">
     <div class="container">
       <div class="section-heading">
-        <h2>Попробуй интерактивный ввод</h2>
-        <p>Коснись мишени пальцем или кликни мышкой, чтобы поставить стрелу.</p>
+        <span class="eyebrow eyebrow-gold">Интерактивная лаборатория №1</span>
+        <h2>Испытай векторную мишень World Archery</h2>
+        <p>Переключай тип мишени, правило блочного лука (Inner-10), тепловую карту и кликай по щиту — СТП, клики прицела и норматив ЕВСК пересчитаются мгновенно.</p>
+      </div>
+
+      <div class="studio-toolbar">
+        <div class="toolbar-group">
+          <button class="chip-btn active" data-face="wa40">WA 40 см (18м)</button>
+          <button class="chip-btn" data-face="wa122">WA 122 см (70м)</button>
+          <button class="chip-btn" data-face="field">WA Field (Поле)</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="chip-btn active-gold" data-division="recurve">Классика (X = 10)</button>
+          <button class="chip-btn" data-division="compound">Блочный зал (Inner-10)</button>
+          <button class="chip-btn active-fire" id="toggleHeatmapBtn">🔥 Heatmap</button>
+        </div>
       </div>
 
       <div class="target-box">
-        <!-- Target Canvas -->
         <div class="target-interactive-col">
           <div class="svg-target-wrap" id="targetSvgBox">
             <svg id="liveTargetSvg" viewBox="0 0 400 400">
+              <defs>
+                <radialGradient id="kdeHeatGrad">
+                  <stop offset="0%" stop-color="#FF375F" stop-opacity="0.72"/>
+                  <stop offset="48%" stop-color="#FFD60A" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#00D2FF" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
               <g id="targetRingsGroup"></g>
+              <g id="heatmapLayer"></g>
               <g id="groupAnalyticsLayer"></g>
               <g id="arrowsLayer"></g>
             </svg>
 
-            <!-- Magnifier lens -->
             <div class="magnifier-lens" id="magnifierLoupe">
               <div class="magnifier-inner">
                 <svg id="magnifierSvg" viewBox="0 0 160 160">
@@ -175,82 +248,322 @@
                     <g id="magRingsGroup"></g>
                     <g id="magArrowsGroup"></g>
                   </g>
-                  <line x1="80" y1="10" x2="80" y2="150" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/>
-                  <line x1="10" y1="80" x2="150" y2="80" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/>
-                  <circle cx="80" cy="80" r="4" fill="none" stroke="#FFCC00" stroke-width="1.5"/>
+                  <line x1="80" y1="10" x2="80" y2="150" stroke="rgba(255,255,255,0.75)" stroke-width="1.1"/>
+                  <line x1="10" y1="80" x2="150" y2="80" stroke="rgba(255,255,255,0.75)" stroke-width="1.1"/>
+                  <circle cx="80" cy="80" r="7" fill="rgba(255,55,95,0.18)" stroke="#FF375F" stroke-width="1.6"/>
                 </svg>
               </div>
-              <div class="mag-badge" id="magScoreBadge">10</div>
+              <div class="mag-badge" id="magScoreBadge">X</div>
             </div>
           </div>
 
           <div class="target-hint">
-            <span>👆 Нажимай на мишень для отметки попадания</span>
+            <span>👆 Наведи курсор/палец для лупы 2.8x (зелёный ободок стрелы = спорный габарит)</span>
           </div>
         </div>
 
-        <!-- Target HUD Info -->
         <div class="target-info-col">
           <div class="score-display-card">
             <div class="score-header">
-              <span style="color: var(--text-secondary); font-weight: 600;">Текущая серия:</span>
-              <span class="score-total" id="endTotalScore">29<span>/30</span></span>
+              <div>
+                <div class="metric-label">Текущая серия</div>
+                <span class="score-total" id="endTotalScore">39<span>/40</span></span>
+              </div>
+              <span class="rank-pill" id="liveRankBadge">МСМК (~585/600)</span>
             </div>
-            <div class="pills-row" id="arrowPillsRow">
-              <span class="arrow-pill gold">X</span>
-              <span class="arrow-pill gold">10</span>
-              <span class="arrow-pill gold">9</span>
-              <span class="arrow-pill empty">—</span>
-              <span class="arrow-pill empty">—</span>
-              <span class="arrow-pill empty">—</span>
-            </div>
+            <div class="pills-row" id="arrowPillsRow"></div>
           </div>
 
           <div class="metrics-grid">
             <div class="metric-item">
-              <div class="metric-label">СТП (Смещение)</div>
-              <div class="metric-val" id="stpCoords">+4.4 мм, +4.3 мм</div>
+              <div class="metric-label">СТП (Смещение центра)</div>
+              <div class="metric-val" id="stpCoords">+3.1 мм, +2.6 мм</div>
             </div>
             <div class="metric-item">
-              <div class="metric-label">Радиус кучности</div>
-              <div class="metric-val" id="groupRadius">14.5 мм</div>
+              <div class="metric-label">Радиус кучности R95</div>
+              <div class="metric-val" id="groupRadius">12.4 мм</div>
             </div>
           </div>
 
           <div class="score-display-card" style="padding: 14px 18px;">
-            <div class="metric-label">Коррекция прицела:</div>
-            <div style="font-weight: 700; color: var(--ring-gold);" id="sightClicksText">→ Вправо 1.0 кл. • ↓ Вниз 1.0 кл. (на 18м)</div>
+            <div class="metric-label">Рекомендация микровинта прицела</div>
+            <div style="font-family: var(--font-mono); font-weight: 800; color: var(--ring-gold); font-size: 0.95rem;" id="sightClicksText">→ Вправо 0.8 кл. • ↓ Вниз 0.6 кл. (18м)</div>
           </div>
 
           <div class="target-btn-row">
-            <button class="btn-tool" id="randomSeriesBtn">Случайная серия</button>
-            <button class="btn-tool" id="clearTargetBtn">Очистить</button>
+            <button class="btn-tool" id="randomSeriesBtn">🎲 Случайная куча (6 стрел)</button>
+            <button class="btn-tool" id="clearTargetBtn">✕ Очистить щит</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Download Section -->
-  <section class="footer-cta" id="download">
+  <!-- INTERACTIVE LAB 2: 200HZ SCATT BIOMECHANICS OSCILLOSCOPE -->
+  <section class="section-block" id="scatt-lab">
     <div class="container">
-      <div class="footer-cta-card">
-        <h2>Попробуй ArcheryPro на тренировке</h2>
-        <p>Скачай приложение в App Store и начни вести учет выстрелов прямо сейчас.</p>
-        <a href="#" class="btn-primary-lg">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.62-.75 1.04-1.8 0.92-2.84-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.73.99.08 2.02-.49 2.65-1.24z"/></svg>
-          <span>Загрузить для iPhone и Apple Watch</span>
-        </a>
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-red">Интерактивная лаборатория №2</span>
+        <h2>200 Гц SCATT-биомеханика прямо на Apple Watch</h2>
+        <p>Без внешних датчиков на рукояти за $200. Сравни реальную траекторию мушки в угловых минутах (MOA), спектр тремора и завал лука на трёх типах выстрела.</p>
+      </div>
+
+      <div class="scatt-card">
+        <div class="scatt-top-bar">
+          <div class="toolbar-group">
+            <button class="chip-btn active" data-scatt="clean">✨ Чистый выпуск (МСМК)</button>
+            <button class="chip-btn" data-scatt="pluck">⚡️ Боковой срыв (Pluck)</button>
+            <button class="chip-btn" data-scatt="overheld">⚠️ Передержка 9.4 с (Тремор)</button>
+          </div>
+          <button class="btn-tool" id="replayScattBtn">▶️ Воспроизвести 200 Гц трек</button>
+        </div>
+
+        <div class="scatt-grid">
+          <div class="scatt-canvas-wrap">
+            <canvas id="scattCanvas" width="340" height="340"></canvas>
+            <div class="scatt-legend">
+              <span><i class="legend-dot" style="background:#00D2FF;"></i>Наведение</span>
+              <span><i class="legend-dot" style="background:#FFD60A;"></i>Удержание (-0.6с)</span>
+              <span><i class="legend-dot" style="background:#FF375F;"></i>Послевыпуск</span>
+            </div>
+          </div>
+
+          <div class="scatt-telemetry">
+            <div class="diagnosis-banner" id="scattDiagBanner">
+              <span id="scattDiagText">✓ Чистый выпуск спиной (Эталон)</span>
+              <span style="font-family:var(--font-mono); color:#FFF;" id="scattDiagScore">X • 10.9</span>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <div class="metric-label">Угловая кучность удержания</div>
+                <div class="metric-val" id="scattHoldMoa">1.3 MOA</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">Тайминг до кликера</div>
+                <div class="metric-val" id="scattHoldTime" style="color:var(--ring-gold);">4.8 с (Оптимум)</div>
+              </div>
+            </div>
+
+            <div class="cant-meter">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="metric-label" style="margin:0;">3D-Уровень завала лука (Bow Cant)</span>
+                <span style="font-family:var(--font-mono); font-weight:800; font-size:0.92rem;" id="scattCantVal">+0.4°</span>
+              </div>
+              <div class="cant-track">
+                <div class="cant-center-tick"></div>
+                <div class="cant-bubble" id="scattCantBubble"></div>
+              </div>
+            </div>
+
+            <div class="spectrum-bars">
+              <div class="metric-item">
+                <div class="metric-label">Качание стойки (0.5–2.5 Гц)</div>
+                <div class="bar-track"><div class="bar-fill" id="scattSwayBar" style="width:22%; background:#00D2FF;"></div></div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">Мышечный тремор (6–12 Гц)</div>
+                <div class="bar-track"><div class="bar-fill" id="scattTremorBar" style="width:14%; background:#FF375F;"></div></div>
+              </div>
+            </div>
+
+            <div class="metric-item" style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="metric-label" style="margin:0;">Кардио-децелерация перед выпуском</span>
+              <span style="font-family:var(--font-mono); font-weight:800; color:var(--ring-green);" id="scattHrDrop">79 → 71 bpm (-8)</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- INTERACTIVE LAB 3: WA TRAFFIC LIGHT WITH WHISTLES & PARABOLIC SIGHT TAPE -->
+  <section class="section-block" id="line-tools">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Интерактивная лаборатория №3</span>
+        <h2>Светофор рубежа со свистками и парабола прицела</h2>
+        <p>Включи звук и запусти официальный цикл World Archery, либо подвигай две пристрелки для расчёта полной шкалы 10–90 м.</p>
+      </div>
+
+      <div class="tools-grid">
+        <!-- WA Shooting Line Timer -->
+        <div class="tool-card">
+          <div>
+            <span class="card-tag tag-red">WA BOOK 3 • АКУСТИЧЕСКИЙ СИНТЕЗАТОР</span>
+            <h3 style="font-size:1.4rem; font-weight:800; margin:12px 0 6px;">Стрелковый светофор World Archery</h3>
+            <p style="color:var(--text-secondary); font-size:0.92rem;">10 с подготовка (2 свистка) → Зелёная зона (1 свисток) → Жёлтая зона 30 с → Стоп (3 свистка) и смена линий AB/CD.</p>
+
+            <div class="toolbar-group" style="margin-top:14px;">
+              <button class="chip-btn active" data-timer-preset="120">120 с (3 стрелы)</button>
+              <button class="chip-btn" data-timer-preset="240">240 с (6 стрел)</button>
+              <button class="chip-btn" data-timer-preset="20">20 с (Финал)</button>
+            </div>
+          </div>
+
+          <div class="traffic-display">
+            <div class="traffic-lamps">
+              <span class="lamp red on" id="lampRed"></span>
+              <span class="lamp yellow" id="lampYellow"></span>
+              <span class="lamp green" id="lampGreen"></span>
+            </div>
+            <div class="timer-digits" id="waTimerDigits" style="color:#FF3B30;">120</div>
+            <div class="timer-phase-meta">
+              <span class="line-badge" id="waTimerLine">ЛИНИЯ AB</span>
+              <span id="waTimerPhase">ГОТОВ • НАЖМИТЕ СТАРТ</span>
+            </div>
+          </div>
+
+          <div class="target-btn-row">
+            <button class="btn-tool" id="waTimerStartBtn" style="background:rgba(48,209,88,0.18); border-color:rgba(48,209,88,0.45); flex:1;">🔊 Старт (демо 5с + свистки)</button>
+            <button class="btn-tool" id="waTimerStopBtn">⏹ Сброс</button>
+          </div>
+        </div>
+
+        <!-- Parabolic Sight Tape Calculator -->
+        <div class="tool-card">
+          <div>
+            <span class="card-tag tag-gold">SIGHT BALLISTICS SOLVER</span>
+            <h3 style="font-size:1.4rem; font-weight:800; margin:12px 0 6px;">Параболическая лента прицела 10–90 м</h3>
+            <p style="color:var(--text-secondary); font-size:0.92rem;">Двигайте две опорные отметки — квадратичная модель аэродинамического сопротивления строит всю кривую прицела.</p>
+
+            <div class="sliders-box">
+              <div class="slider-control">
+                <label>Отметка 18 м <span id="valMark18">2.40</span></label>
+                <input type="range" id="sliderMark18" min="1.10" max="3.80" step="0.05" value="2.40">
+              </div>
+              <div class="slider-control">
+                <label>Отметка 70 м <span id="valMark70">7.85</span></label>
+                <input type="range" id="sliderMark70" min="5.20" max="9.80" step="0.05" value="7.85">
+              </div>
+            </div>
+          </div>
+
+          <div class="sight-curve-wrap">
+            <svg id="sightCurveSvg" viewBox="0 0 360 120"></svg>
+          </div>
+
+          <div class="sight-marks-strip" id="sightMarksStrip"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO ENGINEERING GRID -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-gold">Инженерные детали</span>
+        <h2>Создано лучниками для реального рубежа</h2>
+        <p>Каждая функция решает конкретную задачу спортсмена и тренера — от отбора стрел в колчан до подписанного судейского протокола.</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card bento-wide">
+          <div class="bento-icon">🏹</div>
+          <h3>Нумерация стрел #1..#12 и автопоиск «отрывных» трубок</h3>
+          <p>Привязывайте пробоины к номеру древка в колчане. Статистический анализатор вычисляет индивидуальную СТП каждой трубки и автоматически подсвечивает стрелу с погнутым древком, треснувшим пином или сбитым пером, которая стабильно уходит за 2σ от основной группы.</p>
+          <div class="shaft-scatter-mini">
+            <span class="shaft-tag">#1 • Δ 4 мм ✓</span>
+            <span class="shaft-tag">#2 • Δ 6 мм ✓</span>
+            <span class="shaft-tag">#3 • Δ 5 мм ✓</span>
+            <span class="shaft-tag rogue">⚠️ #4 • +62 мм (на 8 ч — проверь перо/хвостовик!)</span>
+            <span class="shaft-tag">#5 • Δ 7 мм ✓</span>
+            <span class="shaft-tag">#6 • Δ 4 мм ✓</span>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon">📄</div>
+          <h3>Печатный протокол WA (A4 PDF)</h3>
+          <p>Генерация официальной зачётной карточки World Archery со всеми сериями, иксами, десятками, выполненным разрядом ЕВСК и графами подписей стрелка и судьи.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon">📸</div>
+          <h3>CV-сканер пробоин по фото</h3>
+          <p>Сфотографируйте щит после серии — локальный алгоритм компьютерного зрения найдёт пробоины и перенесёт их на векторный канвас с интерактивной проверкой.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon">⚔️</div>
+          <h3>Тренажёр спаррингов «Ghost Duel»</h3>
+          <p>Олимпийская сетовая система (0–6) для классики и сумма 15 стрел (150 очков) для блочного лука + перестрелка Shoot-off одной стрелой с замером до миллиметра.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon">🛡</div>
+          <h3>Privacy First • Data Not Collected</h3>
+          <p>Никакой регистрации, рекламы и облачных трекеров. Все тренировки хранятся локально в SwiftData с полным экспортом/восстановлением базы в JSON и CSV.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT-GEN OFFLINE AI ROADMAP PREVIEW (v1.2 -> v1.3) -->
+  <section class="section-block" id="roadmap">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Открытый роадмап • 100% On-Device AI</span>
+        <h2>Что появится в следующих релизах</h2>
+        <p>Весь искусственный интеллект работает строго оффлайн на Apple Neural Engine — прямо в подвальном тире или в лесу без сети.</p>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="roadmap-card v12">
+          <span class="card-tag tag-cyan">В РАЗРАБОТКЕ • РЕЛИЗ v1.2</span>
+          <h3>Coach Whisper PTT, CoreML Сканер & Акустика</h3>
+          <ul class="roadmap-list">
+            <li><span>🎧</span><div><strong>Coach Whisper в AirPods:</strong> тихий односторонний голосовой PTT и умная озвучка текстовых команд тренера строго между выстрелами (шлюз фазы с Apple Watch).</div></li>
+            <li><span>🧠</span><div><strong>CoreML Keypoint-сканер 45°:</strong> нейросетевое распознавание точки входа древка и хвостовика при съёмке щита сбоку с отсечением старых чужих дырок.</div></li>
+            <li><span>🎙</span><div><strong>Акустический хронограф скорости стрелы:</strong> расчёт реальной скорости вылета (fps / м/с) и времени реакции на кликер (мс) по звуку выстрела без радара.</div></li>
+            <li><span>🔧</span><div><strong>Визарды настройки и PDF-лента 1:1:</strong> пошаговый Bare-Shaft / Walk-Back тест, калькулятор динамического спайна и печать шкалы прицела 1:1 в мм.</div></li>
+          </ul>
+        </div>
+
+        <div class="roadmap-card v13">
+          <span class="card-tag tag-gold">ПЛАН • РЕЛИЗ v1.3</span>
+          <h3>3D-Видеозеркало, Watch + AirPods & Тренерский радар</h3>
+          <ul class="roadmap-list">
+            <li><span>📹</span><div><strong>Авто-видеозеркало со скелетом 3D:</strong> hands-free slo-mo повтор выстрела на штативе по сигналу с часов с углами плеч, костного замка и T-осанки.</div></li>
+            <li><span>🎯</span><div><strong>Tri-Sensor (Watch + AirPods Pro):</strong> синхронный трекинг упора руки и гироскопа наушников для контроля кивка головы к тетиве и раннего подглядывания.</div></li>
+            <li><span>💪</span><div><strong>Защита плеча и быт лучника:</strong> детектор отложенных выстрелов (Let-Downs), тоннаж ротаторной манжеты ACWR, сторож смены прицела и акустический тюнер тетивы.</div></li>
+            <li><span>📡</span><div><strong>Групповой P2P Радар (1..12 щитов):</strong> мониторинг всей смены на iPad тренера без Wi-Fi, вынос по ветровому флагу WA и поиск стрел в траве.</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section class="footer-cta" id="download">
+    <div class="container">
+      <div class="footer-cta-card">
+        <h2>Выходи на рубеж во всеоружии</h2>
+        <p>Установи ArcheryPro на iPhone, iPad и Apple Watch — бесплатно, без рекламы, без регистрации и 100% оффлайн.</p>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+          <a href="#" class="btn-primary-lg">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.62-.75 1.04-1.8 0.92-2.84-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.73.99.08 2.02-.49 2.65-1.24z"/></svg>
+            <span>Загрузить в App Store</span>
+          </a>
+          <a href="https://github.com/1orgar/archerypro-ios" target="_blank" rel="noopener" class="btn-secondary-lg">
+            <span>Исходный код на GitHub (Swift 6)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-      <p>© 2026 ArcheryPro. Все права защищены.</p>
-      <div style="display: flex; gap: 20px;">
-        <a href="support/" style="color: var(--ring-cyan); text-decoration: none; font-weight: 600;">Поддержка (Support)</a>
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="../app-icon.png" alt="" width="24" height="24" style="border-radius:6px;">
+        <span>© 2026 ArcheryPro · World Archery Suite (MIT Open Source)</span>
+      </div>
+      <div style="display: flex; gap: 22px; flex-wrap: wrap;">
+        <a href="https://github.com/1orgar/archerypro-ios" target="_blank" rel="noopener" style="color: var(--text-secondary); text-decoration: none; font-weight: 600;">GitHub</a>
+        <a href="support/" style="color: var(--ring-cyan); text-decoration: none; font-weight: 600;">Поддержка и FAQ</a>
         <a href="privacy/" style="color: var(--ring-gold); text-decoration: none; font-weight: 600;">Политика конфиденциальности</a>
       </div>
     </div>

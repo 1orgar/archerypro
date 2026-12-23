@@ -3,36 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ArcheryPro — Archery Training Log for iPhone and Apple Watch</title>
-  <meta name="description" content="Simple, precise archery training log for iPhone, iPad, and Apple Watch: vector target with magnifier, MPI and grouping ballistics, automatic shot counting.">
-  
+  <title>ArcheryPro — World Archery Log, Ballistics & 200Hz Apple Watch SCATT</title>
+  <meta name="description" content="Professional 100% offline World Archery training suite for iPhone, iPad, and Apple Watch: vector faces with 2.8x optical loupe, 200Hz sight-pin Aim Trace in MOA, WA whistle traffic light, and 10–90m parabolic sight tapes.">
+
+  <!-- OpenGraph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ArcheryPro 1.1 — World Archery Suite & 200Hz Watch Biomechanics">
+  <meta property="og:description" content="Vector WA targets with 2.8x anti-clip loupe, 200Hz SCATT-lite Aim Trace on Apple Watch, official referee whistle line timer & 10–90m parabolic sight tapes. 100% Offline.">
+  <meta property="og:image" content="https://1orgar.github.io/archerypro/assets/og-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../app-icon.png">
 </head>
 <body>
-  <!-- Ambient background glows matching app icon colors -->
+  <!-- Ambient World Archery ring glows -->
   <div class="glow-bg">
     <div class="glow-cyan"></div>
     <div class="glow-red"></div>
     <div class="glow-gold"></div>
   </div>
 
-  <!-- Header -->
+  <!-- Sticky Header -->
   <header class="header">
     <div class="container header-inner">
       <a href="#" class="logo-link">
         <img src="../app-icon.png" alt="ArcheryPro" class="logo-icon">
         <span class="logo-text">Archery<span>Pro</span></span>
+        <span class="version-chip">v1.1</span>
       </a>
 
+      <nav class="nav-links">
+        <a href="#screens">Screens</a>
+        <a href="#interactive">Live Target</a>
+        <a href="#scatt-lab">200Hz SCATT</a>
+        <a href="#line-tools">Line Timer & Sight</a>
+        <a href="#roadmap">AI Roadmap</a>
+      </nav>
+
       <div class="header-right">
+        <a href="https://github.com/1orgar/archerypro-ios" target="_blank" rel="noopener" class="btn-github-nav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
         <div class="lang-switch">
-          <a href="../ru/">RU</a>
-          <a href="../en/" class="active">EN</a>
+          <a href="../ru/" onclick="localStorage.setItem('archery_lang','ru')">RU</a>
+          <a href="../en/" class="active" onclick="localStorage.setItem('archery_lang','en')">EN</a>
         </div>
         <a href="#download" class="btn-download">
           <span>App Store</span>
@@ -41,133 +61,186 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- HERO STAGE -->
   <section class="hero">
+    <svg class="hero-radar-rings" viewBox="0 0 800 800" aria-hidden="true">
+      <circle cx="400" cy="400" r="140" stroke="rgba(255,214,10,0.22)" stroke-width="1"/>
+      <circle cx="400" cy="400" r="240" stroke="rgba(255,55,95,0.18)" stroke-width="1"/>
+      <circle cx="400" cy="400" r="350" stroke="rgba(0,210,255,0.16)" stroke-width="1"/>
+    </svg>
+
     <div class="container">
       <div class="hero-pill">
-        <span>🏹</span> Modern Archery Training Companion
+        <span class="pulse-dot"></span>
+        <span>World Archery Suite 1.1 · iPhone · iPad Split-View · Apple Watch 200Hz</span>
       </div>
 
       <h1 class="hero-title">
-        Shoot More Accurately.<br>
-        <span class="gradient-title">Track with Ease.</span>
+        Olympic-Grade Ballistics<br>
+        <span class="gradient-title">& 200Hz SCATT on Your Wrist.</span>
       </h1>
 
       <p class="hero-desc">
-        A clean, intuitive archery training log designed for iPhone, iPad, and Apple Watch. High-precision vector target with loupe, MPI ballistics, automatic shot detection, and gear tracking.
+        A pro World Archery training diary, 10–90m parabolic sight-tape solver, and 200Hz Apple Watch biomechanics lab. Shoot full WA 720, FITA 1440, and Vegas 300 rounds with referee whistle line timers, HRV CNS readiness, and 100% offline privacy.
       </p>
 
       <div class="hero-cta-row">
         <a href="#download" class="btn-primary-lg">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.62-.75 1.04-1.8 0.92-2.84-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.73.99.08 2.02-.49 2.65-1.24z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.62-.75 1.04-1.8 0.92-2.84-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.73.99.08 2.02-.49 2.65-1.24z"/></svg>
           <span>Download on App Store</span>
         </a>
         <a href="#interactive" class="btn-secondary-lg">
-          <span>Try Interactive Target</span>
+          <span>🎯 Interactive Target</span>
+        </a>
+        <a href="#scatt-lab" class="btn-secondary-lg">
+          <span>📈 200Hz SCATT Demo</span>
         </a>
       </div>
+
+      <!-- 3-Device Titanium Hardware Stage -->
+      <div class="hero-stage-wrap">
+        <div class="hud-chip hud-chip-1">
+          <span>⌚️</span>
+          <div>
+            200Hz SCATT Aim Trace
+            <span class="hud-sub">1.3 MOA • Cant +0.4° • HR 79→71</span>
+          </div>
+        </div>
+
+        <div class="hud-chip hud-chip-2">
+          <span>🏅</span>
+          <div>
+            WA Gold Target Award
+            <span class="hud-sub">WA 720 (70m) • 707 / 720 • 63×10</span>
+          </div>
+        </div>
+
+        <div class="hud-chip hud-chip-3">
+          <span>🔒</span>
+          <div>
+            100% Offline & Swift 6
+            <span class="hud-sub">Zero Cloud • JSON Backup • A4 PDF</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="device-watch hero-watch">
+            <img src="../assets/screens/en/watch-scatt.jpg" width="380" height="453" fetchpriority="high" alt="ArcheryWatch 200Hz SCATT Aim Trace">
+          </div>
+
+          <div class="device-iphone hero-iphone">
+            <img src="../assets/screens/en/iphone-loupe.jpg" width="760" height="1651" fetchpriority="high" alt="ArcheryPro 2.8x Optical Loupe on WA Target">
+          </div>
+
+          <div class="device-ipad">
+            <img src="../assets/screens/en/ipad-summary.jpg" width="825" height="1100" fetchpriority="high" alt="ArcheryPro WA 720 Qualification Summary on iPad Pro 13">
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetry Stats Strip -->
+      <div class="stats-strip">
+        <div class="stat-tile">
+          <div class="stat-number stat-cyan">200 Hz</div>
+          <div class="stat-caption">CoreMotion IMU sight-pin trace & release fault detection on Watch</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-number stat-gold">0.1 mm</div>
+          <div class="stat-caption">Sub-millimeter vector MPI, R95 dispersion & line-cutter precision</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-number stat-red">10–90 m</div>
+          <div class="stat-caption">Parabolic aerodynamic-drag sight tapes & Barebow crawls from 2 marks</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-number stat-green">0 Bytes</div>
+          <div class="stat-caption">Sent to cloud servers — 100% local SwiftData with zero subscriptions</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Applications Section -->
-  <section class="apps-section">
+  <!-- INTERACTIVE REAL SIMULATOR SCREEN SHOWCASE -->
+  <section class="section-block" id="screens">
     <div class="container">
       <div class="section-heading">
-        <h2>Two Apps. One Goal.</h2>
-        <p>Everything you need on your phone and watch with zero complicated setup.</p>
+        <span class="eyebrow">Real iOS & watchOS Screens</span>
+        <h2>Six Pro Archery Studios in One Ecosystem</h2>
+        <p>Switch workflows to explore how iPhone, iPad, and Apple Watch operate seamlessly on the shooting line.</p>
       </div>
 
-      <div class="apps-grid">
-        <!-- iPhone App Card -->
-        <div class="app-card">
-          <span class="card-tag tag-cyan">iPhone & iPad</span>
-          <h3>ArcheryPro</h3>
-          <p class="card-subtitle">Personal training diary and shot group analytics</p>
+      <div class="showcase-tabs">
+        <button class="showcase-tab active" data-tab="loupe">🎯 2.8x Loupe & CV</button>
+        <button class="showcase-tab" data-tab="scatt">📈 200Hz SCATT & Pins</button>
+        <button class="showcase-tab" data-tab="hrv">❤️ HRV Readiness</button>
+        <button class="showcase-tab" data-tab="duel">🚦 Whistle Timer & Duels</button>
+        <button class="showcase-tab" data-tab="tuning">🏹 Bow Lab & #1..#12</button>
+        <button class="showcase-tab" data-tab="ballistics">📐 10–90m Sight Tape</button>
+      </div>
 
-          <ul class="feature-list">
-            <li>
-              <span class="feat-icon">🔍</span>
-              <div><strong>Vector WA Faces & 2.8x Loupe:</strong> WA 122/80/60/40cm & Field targets, scaled shaft diameter reticle, Computer Vision photo hole detection & KDE Heatmaps.</div>
-            </li>
-            <li>
-              <span class="feat-icon">🏅</span>
-              <div><strong>Official WA, FITA 1440 & Vegas Rounds:</strong> Multi-distance WA 720, FITA 1440, WA 18m/25m, Vegas 300 & Field rounds with automatic WA Target Award Pins.</div>
-            </li>
-            <li>
-              <span class="feat-icon">📐</span>
-              <div><strong>MPI, R95 & 10–90m Parabolic Sight Tape:</strong> Calibrated sight clicks, parabolic-drag sight tapes, Barebow String-Walking tables & #1..#12 rogue shaft detection.</div>
-            </li>
-            <li>
-              <span class="feat-icon">🚦</span>
-              <div><strong>WA Line Timer & Ghost Match Play:</strong> Official 120/240/20/30s traffic light with referee whistles plus solo Olympic Set System & Shoot-off simulator.</div>
-            </li>
-            <li>
-              <span class="feat-icon">📍</span>
-              <div><strong>Bow Tuning Lab & Range Map:</strong> Track brace height, tiller, FOC %, arrow kinetic energy, string wear shot counts, and nearby archery ranges.</div>
-            </li>
-            <li>
-              <span class="feat-icon">📄</span>
-              <div><strong>100% Offline, JSON & Printable A4 PDF:</strong> Lossless local JSON database backup, CSV export, social share cards, and official WA A4 PDF Scorecards.</div>
-            </li>
+      <div class="showcase-panel">
+        <div class="showcase-copy">
+          <span class="card-tag tag-cyan" id="showcaseTag">VECTOR CANVAS & 2.8X LOUPE</span>
+          <h3 id="showcaseTitle">Sub-Millimeter Plotting Without Finger Occlusion</h3>
+          <p id="showcaseDesc">Edge-aware 2.8x optical magnifier displays your exact scaled carbon shaft diameter and neighboring impacts, automatically detecting line-cutters on WA 122/80/60/40cm, Vegas, and Field faces.</p>
+          <ul class="showcase-bullets" id="showcaseBullets">
+            <li>Drag-reposition any arrow, Pinch-to-Zoom up to 4.5x & KDE Thermal Heatmaps</li>
+            <li>On-device Computer Vision detects arrow holes directly from a target photo</li>
+            <li>Ergonomic 45°-offset loupe & Digital Crown / Double Tap scoring on Apple Watch</li>
           </ul>
         </div>
 
-        <!-- Apple Watch Card -->
-        <div class="app-card">
-          <span class="card-tag tag-red">Apple Watch</span>
-          <h3>ArcheryWatch</h3>
-          <p class="card-subtitle">Quick scoring, biomechanics, and automatic shot counting on your wrist</p>
-
-          <ul class="feature-list">
-            <li>
-              <span class="feat-icon">⌚️</span>
-              <div><strong>Digital Crown, Double Tap & 45° Loupe:</strong> Score one-handed on the shooting line using Digital Crown rotation, Double Tap gesture, or vector target loupe.</div>
-            </li>
-            <li>
-              <span class="feat-icon">📈</span>
-              <div><strong>200Hz SCATT-lite Aim Trace (MOA):</strong> Inspect your 1.2s pre-release sight-pin trajectory, release fault tags (Clean, Pluck, Drop) & live Bow Cant (°).</div>
-            </li>
-            <li>
-              <span class="feat-icon">🎯</span>
-              <div><strong>Walking Lockout & Phase AI:</strong> High-frequency CoreMotion shot detection with pedometer gating that suppresses false triggers when retrieving arrows.</div>
-            </li>
-            <li>
-              <span class="feat-icon">🫁</span>
-              <div><strong>On-Wrist WA Timer & 0.1Hz Breathing:</strong> Built-in 120/240/20s WA shooting line timer and haptic resonance breathing pacer to lower shooting heart rate.</div>
-            </li>
-            <li>
-              <span class="feat-icon">❤️</span>
-              <div><strong>Apple Health & HRV Readiness:</strong> CNS Readiness index from HRV & Resting HR, per-shot cardiac deceleration, draw-weight calories & walking distance.</div>
-            </li>
-            <li>
-              <span class="feat-icon">📲</span>
-              <div><strong>1-Tap Standalone & Crash-Safe:</strong> Start shooting in 1 tap without your phone, protected by disk checkpointing and direct WatchConnectivity sync.</div>
-            </li>
-          </ul>
+        <div class="showcase-devices">
+          <div class="device-watch">
+            <img id="showcaseWatchImg" src="../assets/screens/en/watch-loupe.jpg" width="380" height="453" loading="lazy" alt="Apple Watch Screen">
+          </div>
+          <div class="device-iphone">
+            <img id="showcasePhoneImg" src="../assets/screens/en/iphone-loupe.jpg" width="760" height="1651" loading="lazy" alt="iPhone Screen">
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Target Demo Section -->
+  <!-- INTERACTIVE LAB 1: WORLD ARCHERY VECTOR TARGET STUDIO 2.0 -->
   <section class="target-section" id="interactive">
     <div class="container">
       <div class="section-heading">
-        <h2>Try the Interactive Target</h2>
-        <p>Tap or click on the target face to plot an arrow and watch the stats update.</p>
+        <span class="eyebrow eyebrow-gold">Interactive Lab #1</span>
+        <h2>Test the World Archery Vector Target Studio</h2>
+        <p>Switch target faces, toggle Compound Indoor Inner-10 rules or KDE Heatmaps, and plot arrows — MPI, sight clicks, and WA Award projections update live.</p>
+      </div>
+
+      <div class="studio-toolbar">
+        <div class="toolbar-group">
+          <button class="chip-btn active" data-face="wa40">WA 40cm (18m)</button>
+          <button class="chip-btn" data-face="wa122">WA 122cm (70m)</button>
+          <button class="chip-btn" data-face="field">WA Field</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="chip-btn active-gold" data-division="recurve">Recurve (X = 10)</button>
+          <button class="chip-btn" data-division="compound">Compound Indoor (Inner-10)</button>
+          <button class="chip-btn active-fire" id="toggleHeatmapBtn">🔥 Heatmap</button>
+        </div>
       </div>
 
       <div class="target-box">
-        <!-- Target Canvas -->
         <div class="target-interactive-col">
           <div class="svg-target-wrap" id="targetSvgBox">
             <svg id="liveTargetSvg" viewBox="0 0 400 400">
+              <defs>
+                <radialGradient id="kdeHeatGrad">
+                  <stop offset="0%" stop-color="#FF375F" stop-opacity="0.72"/>
+                  <stop offset="48%" stop-color="#FFD60A" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#00D2FF" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
               <g id="targetRingsGroup"></g>
+              <g id="heatmapLayer"></g>
               <g id="groupAnalyticsLayer"></g>
               <g id="arrowsLayer"></g>
             </svg>
 
-            <!-- Magnifier lens -->
             <div class="magnifier-lens" id="magnifierLoupe">
               <div class="magnifier-inner">
                 <svg id="magnifierSvg" viewBox="0 0 160 160">
@@ -175,81 +248,321 @@
                     <g id="magRingsGroup"></g>
                     <g id="magArrowsGroup"></g>
                   </g>
-                  <line x1="80" y1="10" x2="80" y2="150" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/>
-                  <line x1="10" y1="80" x2="150" y2="80" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/>
-                  <circle cx="80" cy="80" r="4" fill="none" stroke="#FFCC00" stroke-width="1.5"/>
+                  <line x1="80" y1="10" x2="80" y2="150" stroke="rgba(255,255,255,0.75)" stroke-width="1.1"/>
+                  <line x1="10" y1="80" x2="150" y2="80" stroke="rgba(255,255,255,0.75)" stroke-width="1.1"/>
+                  <circle cx="80" cy="80" r="7" fill="rgba(255,55,95,0.18)" stroke="#FF375F" stroke-width="1.6"/>
                 </svg>
               </div>
-              <div class="mag-badge" id="magScoreBadge">10</div>
+              <div class="mag-badge" id="magScoreBadge">X</div>
             </div>
           </div>
 
           <div class="target-hint">
-            <span>👆 Tap on the target to mark impact point</span>
+            <span>👆 Hover or drag for 2.8x optical loupe (green shaft rim = line-cutter)</span>
           </div>
         </div>
 
-        <!-- Target HUD Info -->
         <div class="target-info-col">
           <div class="score-display-card">
             <div class="score-header">
-              <span style="color: var(--text-secondary); font-weight: 600;">Current End:</span>
-              <span class="score-total" id="endTotalScore">29<span>/30</span></span>
+              <div>
+                <div class="metric-label">Current End</div>
+                <span class="score-total" id="endTotalScore">39<span>/40</span></span>
+              </div>
+              <span class="rank-pill" id="liveRankBadge">Elite 585+ (585/600)</span>
             </div>
-            <div class="pills-row" id="arrowPillsRow">
-              <span class="arrow-pill gold">X</span>
-              <span class="arrow-pill gold">10</span>
-              <span class="arrow-pill gold">9</span>
-              <span class="arrow-pill empty">—</span>
-              <span class="arrow-pill empty">—</span>
-              <span class="arrow-pill empty">—</span>
-            </div>
+            <div class="pills-row" id="arrowPillsRow"></div>
           </div>
 
           <div class="metrics-grid">
             <div class="metric-item">
-              <div class="metric-label">MPI Offset</div>
-              <div class="metric-val" id="stpCoords">+4.4 mm, +4.3 mm</div>
+              <div class="metric-label">Mean Point of Impact (MPI)</div>
+              <div class="metric-val" id="stpCoords">+3.1 mm, +2.6 mm</div>
             </div>
             <div class="metric-item">
-              <div class="metric-label">Group Radius</div>
-              <div class="metric-val" id="groupRadius">14.5 mm</div>
+              <div class="metric-label">Group Dispersion R95</div>
+              <div class="metric-val" id="groupRadius">12.4 mm</div>
             </div>
           </div>
 
           <div class="score-display-card" style="padding: 14px 18px;">
-            <div class="metric-label">Sight Adjustment:</div>
-            <div style="font-weight: 700; color: var(--ring-gold);" id="sightClicksText">→ Right 1.0 clicks • ↓ Down 1.0 clicks (for 18m)</div>
+            <div class="metric-label">Calibrated Sight Micro-Click Advice</div>
+            <div style="font-family: var(--font-mono); font-weight: 800; color: var(--ring-gold); font-size: 0.95rem;" id="sightClicksText">→ Right 0.8 cl. • ↓ Down 0.6 cl. (18m)</div>
           </div>
 
           <div class="target-btn-row">
-            <button class="btn-tool" id="randomSeriesBtn">Random End</button>
-            <button class="btn-tool" id="clearTargetBtn">Clear</button>
+            <button class="btn-tool" id="randomSeriesBtn">🎲 Simulate 6-Arrow Group</button>
+            <button class="btn-tool" id="clearTargetBtn">✕ Clear Face</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Download Section -->
-  <section class="footer-cta" id="download">
+  <!-- INTERACTIVE LAB 2: 200HZ SCATT BIOMECHANICS OSCILLOSCOPE -->
+  <section class="section-block" id="scatt-lab">
     <div class="container">
-      <div class="footer-cta-card">
-        <h2>Start Logging Your Archery Today</h2>
-        <p>Download the app from the App Store and take control of your training sessions.</p>
-        <a href="#" class="btn-primary-lg">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.62-.75 1.04-1.8 0.92-2.84-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.73.99.08 2.02-.49 2.65-1.24z"/></svg>
-          <span>Download for iPhone and Apple Watch</span>
-        </a>
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-red">Interactive Lab #2</span>
+        <h2>200Hz SCATT-lite Biomechanics on Apple Watch</h2>
+        <p>No $200 riser sensor required. Compare real 200Hz sight-pin trajectories in MOA, tremor DFT spectra, and live Bow Cant across three shot signatures.</p>
+      </div>
+
+      <div class="scatt-card">
+        <div class="scatt-top-bar">
+          <div class="toolbar-group">
+            <button class="chip-btn active" data-scatt="clean">✨ Clean Release (Elite)</button>
+            <button class="chip-btn" data-scatt="pluck">⚡️ Lateral Pluck</button>
+            <button class="chip-btn" data-scatt="overheld">⚠️ Overheld 9.4s (Tremor)</button>
+          </div>
+          <button class="btn-tool" id="replayScattBtn">▶️ Replay 200Hz Trace</button>
+        </div>
+
+        <div class="scatt-grid">
+          <div class="scatt-canvas-wrap">
+            <canvas id="scattCanvas" width="340" height="340"></canvas>
+            <div class="scatt-legend">
+              <span><i class="legend-dot" style="background:#00D2FF;"></i>Approach</span>
+              <span><i class="legend-dot" style="background:#FFD60A;"></i>Hold (-0.6s)</span>
+              <span><i class="legend-dot" style="background:#FF375F;"></i>Follow-through</span>
+            </div>
+          </div>
+
+          <div class="scatt-telemetry">
+            <div class="diagnosis-banner" id="scattDiagBanner">
+              <span id="scattDiagText">✓ Clean Back-Tension Release</span>
+              <span style="font-family:var(--font-mono); color:#FFF;" id="scattDiagScore">X • 10.9</span>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <div class="metric-label">Angular Hold Stability</div>
+                <div class="metric-val" id="scattHoldMoa">1.3 MOA</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">Clicker Expansion Timing</div>
+                <div class="metric-val" id="scattHoldTime" style="color:var(--ring-gold);">4.8 s (Optimal)</div>
+              </div>
+            </div>
+
+            <div class="cant-meter">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="metric-label" style="margin:0;">3D Bow Cant Inclinometer</span>
+                <span style="font-family:var(--font-mono); font-weight:800; font-size:0.92rem;" id="scattCantVal">+0.4°</span>
+              </div>
+              <div class="cant-track">
+                <div class="cant-center-tick"></div>
+                <div class="cant-bubble" id="scattCantBubble"></div>
+              </div>
+            </div>
+
+            <div class="spectrum-bars">
+              <div class="metric-item">
+                <div class="metric-label">Postural Sway (0.5–2.5 Hz)</div>
+                <div class="bar-track"><div class="bar-fill" id="scattSwayBar" style="width:22%; background:#00D2FF;"></div></div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">Muscle Tremor (6–12 Hz)</div>
+                <div class="bar-track"><div class="bar-fill" id="scattTremorBar" style="width:14%; background:#FF375F;"></div></div>
+              </div>
+            </div>
+
+            <div class="metric-item" style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="metric-label" style="margin:0;">Pre-Release Cardiac Deceleration</span>
+              <span style="font-family:var(--font-mono); font-weight:800; color:var(--ring-green);" id="scattHrDrop">79 → 71 bpm (-8)</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- INTERACTIVE LAB 3: WA TRAFFIC LIGHT WITH WHISTLES & PARABOLIC SIGHT TAPE -->
+  <section class="section-block" id="line-tools">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Interactive Lab #3</span>
+        <h2>WA Whistle Line Timer & Parabolic Sight Tapes</h2>
+        <p>Turn sound on to test the official World Archery acoustic whistle sequence, or drag two anchor sight marks to compute a full 10–90m curve.</p>
+      </div>
+
+      <div class="tools-grid">
+        <!-- WA Shooting Line Timer -->
+        <div class="tool-card">
+          <div>
+            <span class="card-tag tag-red">WA BOOK 3 • ACOUSTIC WHISTLE SYNTH</span>
+            <h3 style="font-size:1.4rem; font-weight:800; margin:12px 0 6px;">World Archery Shooting Line Timer</h3>
+            <p style="color:var(--text-secondary); font-size:0.92rem;">10s preparation (2 whistles) → Green shooting phase (1 whistle) → 30s Yellow warning → Stop (3 whistles) & AB/CD rotation.</p>
+
+            <div class="toolbar-group" style="margin-top:14px;">
+              <button class="chip-btn active" data-timer-preset="120">120s (3 arrows)</button>
+              <button class="chip-btn" data-timer-preset="240">240s (6 arrows)</button>
+              <button class="chip-btn" data-timer-preset="20">20s (Match Finals)</button>
+            </div>
+          </div>
+
+          <div class="traffic-display">
+            <div class="traffic-lamps">
+              <span class="lamp red on" id="lampRed"></span>
+              <span class="lamp yellow" id="lampYellow"></span>
+              <span class="lamp green" id="lampGreen"></span>
+            </div>
+            <div class="timer-digits" id="waTimerDigits" style="color:#FF3B30;">120</div>
+            <div class="timer-phase-meta">
+              <span class="line-badge" id="waTimerLine">LINE AB</span>
+              <span id="waTimerPhase">READY • TAP START</span>
+            </div>
+          </div>
+
+          <div class="target-btn-row">
+            <button class="btn-tool" id="waTimerStartBtn" style="background:rgba(48,209,88,0.18); border-color:rgba(48,209,88,0.45); flex:1;">🔊 Start (5s Prep Demo + Whistles)</button>
+            <button class="btn-tool" id="waTimerStopBtn">⏹ Reset</button>
+          </div>
+        </div>
+
+        <!-- Parabolic Sight Tape Calculator -->
+        <div class="tool-card">
+          <div>
+            <span class="card-tag tag-gold">SIGHT BALLISTICS SOLVER</span>
+            <h3 style="font-size:1.4rem; font-weight:800; margin:12px 0 6px;">10–90m Parabolic Sight Tape Solver</h3>
+            <p style="color:var(--text-secondary); font-size:0.92rem;">Adjust two verified anchor sight marks — our quadratic aerodynamic-drag solver maps every target distance automatically.</p>
+
+            <div class="sliders-box">
+              <div class="slider-control">
+                <label>18m Anchor Mark <span id="valMark18">2.40</span></label>
+                <input type="range" id="sliderMark18" min="1.10" max="3.80" step="0.05" value="2.40">
+              </div>
+              <div class="slider-control">
+                <label>70m Anchor Mark <span id="valMark70">7.85</span></label>
+                <input type="range" id="sliderMark70" min="5.20" max="9.80" step="0.05" value="7.85">
+              </div>
+            </div>
+          </div>
+
+          <div class="sight-curve-wrap">
+            <svg id="sightCurveSvg" viewBox="0 0 360 120"></svg>
+          </div>
+
+          <div class="sight-marks-strip" id="sightMarksStrip"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO ENGINEERING GRID -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow eyebrow-gold">Built for the Range</span>
+        <h2>Obsessive Engineering in Every Detail</h2>
+        <p>Designed around real tournament workflows — from isolating a single bent shaft in your quiver to printing signed scorecards.</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card bento-wide">
+          <div class="bento-icon">🏹</div>
+          <h3>Per-Shaft #1..#12 Tracking & Rogue Arrow Detection</h3>
+          <p>Tag each impact with its shaft number. Statistical grouping analysis tracks per-arrow centroids across sessions and automatically flags outlier shafts with damaged nocks, torn vanes, or spine drift exceeding 2σ from your quiver MPI.</p>
+          <div class="shaft-scatter-mini">
+            <span class="shaft-tag">#1 • Δ 4 mm ✓</span>
+            <span class="shaft-tag">#2 • Δ 6 mm ✓</span>
+            <span class="shaft-tag">#3 • Δ 5 mm ✓</span>
+            <span class="shaft-tag rogue">⚠️ #4 • +62 mm (8 o'clock — inspect nock & vanes!)</span>
+            <span class="shaft-tag">#5 • Δ 7 mm ✓</span>
+            <span class="shaft-tag">#6 • Δ 4 mm ✓</span>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon">📄</div>
+          <h3>Printable A4 WA PDF Scorecards</h3>
+          <p>Export official World Archery scorecards complete with end subtotals, 10+X and X tallies, classification badges, and athlete/judge signature lines.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon">📸</div>
+          <h3>Target Photo Computer Vision</h3>
+          <p>Snap a photo of your target face after an end — on-device Vision detects arrow impacts and maps them onto the vector canvas for 1-tap confirmation.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon">⚔️</div>
+          <h3>Ghost Match Play Duels</h3>
+          <p>Train Olympic Set System (0–6) and Compound 15-arrow finals (150 pts) against virtual champions or your historical ghost, including millimeter Shoot-offs.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon">🛡</div>
+          <h3>Privacy First • Data Not Collected</h3>
+          <p>Zero accounts, ads, or cloud telemetry. All workouts live locally in SwiftData with lossless full-database JSON backup/restore and CSV export.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT-GEN OFFLINE AI ROADMAP PREVIEW (v1.2 -> v1.3) -->
+  <section class="section-block" id="roadmap">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Public Roadmap • 100% On-Device AI</span>
+        <h2>Coming Next to ArcheryPro</h2>
+        <p>Every AI model runs strictly offline on the Apple Neural Engine — built for underground indoor ranges and remote 3D courses with zero signal.</p>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="roadmap-card v12">
+          <span class="card-tag tag-cyan">IN DEVELOPMENT • RELEASE v1.2</span>
+          <h3>Coach Whisper PTT, CoreML Scanner & Acoustics</h3>
+          <ul class="roadmap-list">
+            <li><span>🎧</span><div><strong>Coach Whisper into AirPods:</strong> silent one-way P2P voice PTT and Phase-Gated TTS cues delivered strictly between shots using live Apple Watch phase gating.</div></li>
+            <li><span>🧠</span><div><strong>45° CoreML Shaft-Entry Vision:</strong> keypoint neural detector locates shaft entry + nock vector at steep angles while ignoring hundreds of old target holes.</div></li>
+            <li><span>🎙</span><div><strong>Acoustic AI Chronograph:</strong> measures real arrow launch speed (fps / m/s) and clicker-to-release reaction latency (ms) via iPhone microphone with zero radar hardware.</div></li>
+            <li><span>🔧</span><div><strong>Bow Tuning Wizards & 1:1 Sight Tape PDF:</strong> interactive Bare-Shaft / Walk-Back wizards, dynamic spine matcher, and true-scale millimeter sight-tape printing.</div></li>
+          </ul>
+        </div>
+
+        <div class="roadmap-card v13">
+          <span class="card-tag tag-gold">PLANNED • RELEASE v1.3</span>
+          <h3>3D Pose Mirror, Watch + AirPods & Squad Radar</h3>
+          <ul class="roadmap-list">
+            <li><span>📹</span><div><strong>Shot-Triggered 3D Video Mirror:</strong> hands-free tripod slo-mo replay triggered by Apple Watch with 3D skeletal draw-elbow, bow-shoulder, and T-posture angles.</div></li>
+            <li><span>🎯</span><div><strong>Tri-Sensor Lab (Watch + AirPods Pro):</strong> fuses 200Hz wrist IMU with 100Hz headphone motion to catch head-to-string creep and early arrow peeking.</div></li>
+            <li><span>💪</span><div><strong>Injury Guard & Pro Utilities:</strong> smart Let-Down counter, rotator-cuff tonnage ACWR, sight-mark change guard, and acoustic bowstring pitch tuner.</div></li>
+            <li><span>📡</span><div><strong>Offline P2P Squad Radar (1..12 Targets):</strong> live multi-athlete iPad coach dashboard, WA wind-flag aim-off solver, and magnetometer grass arrow finder.</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section class="footer-cta" id="download">
+    <div class="container">
+      <div class="footer-cta-card">
+        <h2>Step Onto the Line Fully Equipped</h2>
+        <p>Get ArcheryPro for iPhone, iPad, and Apple Watch — free, ad-free, account-free, and 100% offline.</p>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+          <a href="#" class="btn-primary-lg">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.62-.75 1.04-1.8 0.92-2.84-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.73.99.08 2.02-.49 2.65-1.24z"/></svg>
+            <span>Download on App Store</span>
+          </a>
+          <a href="https://github.com/1orgar/archerypro-ios" target="_blank" rel="noopener" class="btn-secondary-lg">
+            <span>View Source on GitHub (Swift 6)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-      <p>© 2026 ArcheryPro. All rights reserved.</p>
-      <div style="display: flex; gap: 20px;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="../app-icon.png" alt="" width="24" height="24" style="border-radius:6px;">
+        <span>© 2026 ArcheryPro · World Archery Suite (MIT Open Source)</span>
+      </div>
+      <div style="display: flex; gap: 22px; flex-wrap: wrap;">
+        <a href="https://github.com/1orgar/archerypro-ios" target="_blank" rel="noopener" style="color: var(--text-secondary); text-decoration: none; font-weight: 600;">GitHub</a>
         <a href="support/" style="color: var(--ring-cyan); text-decoration: none; font-weight: 600;">Support & FAQ</a>
         <a href="privacy/" style="color: var(--ring-gold); text-decoration: none; font-weight: 600;">Privacy Policy</a>
       </div>
