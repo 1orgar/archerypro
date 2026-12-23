@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — ArcheryPro</title>
-  <meta name="description" content="Privacy Policy for ArcheryPro and ArcheryWatch. Offline-first architecture, HealthKit compliance, and private iCloud data storage.">
+  <meta name="description" content="Privacy Policy for ArcheryPro and ArcheryWatch. Offline-first architecture, HealthKit compliance, and 100% local on-device storage.">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,7 +120,7 @@
       </h1>
       
       <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 28px;">
-        Last updated: September 3, 2026
+        Last updated: December 23, 2026
       </p>
 
       <div class="policy-highlight">
@@ -131,23 +131,23 @@
       </div>
 
       <div class="policy-section">
-        <h2>1. Data Storage and Apple iCloud</h2>
+        <h2>1. Local Data Storage and Device Sync</h2>
         <p>
-          All your records (shooting sessions, ends, millimeter arrow hit coordinates, bow configurations, arrow sets, and sight marks) are stored locally on your device using Apple's <strong>SwiftData</strong> framework.
+          All your records (shooting sessions, ends, millimeter arrow hit coordinates, bow configurations, arrow sets, and sight marks) are stored strictly locally on your device using Apple's <strong>SwiftData</strong> framework. No user account or cloud storage is required.
         </p>
         <p>
-          Multi-device synchronization (iPhone, iPad, Apple Watch) is handled exclusively through your private <strong>Apple iCloud (CloudKit)</strong> container. The developer has zero access to your iCloud database and cannot read or export your data.
+          Synchronization between your paired iPhone and Apple Watch happens directly device-to-device via Apple's <strong>WatchConnectivity</strong> framework (Bluetooth / Wi‑Fi) with zero external servers involved. The developer has zero access to your local database and cannot read or export your data.
         </p>
       </div>
 
       <div class="policy-section">
         <h2>2. Health & Activity Data (HealthKit)</h2>
         <p>
-          The <strong>ArcheryWatch</strong> companion app requests access to Apple HealthKit to:
+          <strong>ArcheryPro</strong> and <strong>ArcheryWatch</strong> request access to Apple HealthKit to:
         </p>
         <ul>
-          <li>Record Archery workout sessions to the Apple Health app.</li>
-          <li>Display live heart rate and compute active calories burned during training.</li>
+          <li>Record Archery workout sessions, active energy burned, and walking distance to the Apple Health app.</li>
+          <li>Compute local on-device heart rate, Heart Rate Variability (HRV), and Resting Heart Rate readiness metrics during training.</li>
         </ul>
         <p>
           HealthKit data is processed solely on your device, is never used for advertising or tracking, and is never shared with third parties.
@@ -157,7 +157,7 @@
       <div class="policy-section">
         <h2>3. Biomechanics & Motion Analysis (CoreMotion)</h2>
         <p>
-          ArcheryWatch uses watchOS motion sensors (accelerometer and gyroscope) to detect shots automatically and calculate arm stability during the aiming phase. Motion signal processing occurs in real time directly on the Apple Watch. Raw sensor data is not stored in external repositories and never leaves your device.
+          ArcheryWatch uses watchOS motion sensors (accelerometer and gyroscope) to detect shots automatically and calculate arm stability during the aiming phase. Motion signal processing occurs in real time directly on the Apple Watch. Raw sensor data is not stored in external repositories and never leaves your devices.
         </p>
       </div>
 
@@ -166,7 +166,6 @@
         <ul>
           <li><strong>Camera and Photo Library:</strong> Used solely upon your explicit action to take photos of targets/equipment and save generated high-res scorecards to your camera roll.</li>
           <li><strong>Location:</strong> Used only when the app is active to help locate archery ranges and show coordinates on Apple Maps.</li>
-          <li><strong>Local Network (Bonjour):</strong> Used to establish a direct local target tablet connection to the referee tournament server without internet routing.</li>
         </ul>
       </div>
 

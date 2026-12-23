@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3000;
-const PUBLIC_DIR = __dirname;
+const PUBLIC_DIR = path.resolve(__dirname);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -17,9 +17,14 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  let reqUrl = req.url.split('?')[0];
+  let reqUrl;
+  try {
+    reqUrl = decodeURIComponent((req.url || '/').split('?')[0]);
+  } catch {
+    res.writeHead(400);
+    return res.end('Bad Request');
+  }
 
-  // Route normalization
   if (reqUrl === '/') {
     reqUrl = '/index.html';
   } else if (reqUrl === '/ru' || reqUrl === '/ru/') {
@@ -36,9 +41,13 @@ const server = http.createServer((req, res) => {
     reqUrl = '/en/privacy/index.html';
   }
 
-  let filePath = path.join(PUBLIC_DIR, reqUrl);
+  let filePath = path.resolve(PUBLIC_DIR, '.' + reqUrl);
+  const serverScriptPath = path.resolve(PUBLIC_DIR, 'server.js');
 
-  if (!filePath.startsWith(PUBLIC_DIR)) {
+  if (
+    (filePath !== PUBLIC_DIR && !filePath.startsWith(PUBLIC_DIR + path.sep)) ||
+    filePath === serverScriptPath
+  ) {
     res.writeHead(403);
     return res.end('Forbidden');
   }
@@ -72,5 +81,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Archery Suite Web Landing running on http://localhost:${PORT}/`);
+  console.log(`ArcheryPro Web Landing running on http://localhost:${PORT}/`);
 });

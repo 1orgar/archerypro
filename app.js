@@ -1,5 +1,5 @@
 /**
- * ArcheryPro — Interactive Target & Loupe Engine
+ * ArcheryPro — Interactive Target & Loupe Engine (World Archery Compliant)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -32,40 +32,37 @@ function initTargetStudio() {
 
   const state = {
     maxArrows: 6,
-    radiusMm: 200, // 40cm target face (radius 200mm)
+    radiusMm: 200, // WA 40cm single target face (outer radius 200mm)
     svgRadius: 180,
     arrows: [
       { x: 3.2, y: -2.1, score: 'X', distMm: 3.8 },
-      { x: -6.4, y: 2.8, score: '10', distMm: 7.0 },
-      { x: 10.5, y: 8.2, score: '9', distMm: 13.3 }
+      { x: -6.4, y: 2.8, score: 'X', distMm: 7.0 },
+      { x: 16.5, y: 12.2, score: '9', distMm: 20.5 }
     ]
   };
 
+  // Official World Archery 10-zone target fractions (1..10 in 0.1 steps, X at 0.05)
   const rings = [
-    { score: 1,  color: '#FFFFFF', stroke: '#000000' },
-    { score: 2,  color: '#FFFFFF', stroke: '#000000' },
-    { score: 3,  color: '#1E293B', stroke: '#000000' },
-    { score: 4,  color: '#1E293B', stroke: '#000000' },
-    { score: 5,  color: '#00D2FF', stroke: '#000000' },
-    { score: 6,  color: '#00D2FF', stroke: '#000000' },
-    { score: 7,  color: '#FF3B30', stroke: '#000000' },
-    { score: 8,  color: '#FF3B30', stroke: '#000000' },
-    { score: 9,  color: '#FFCC00', stroke: '#B8860B' },
-    { score: 10, color: '#FFCC00', stroke: '#B8860B' },
-    { score: 'X', color: '#F59E0B', stroke: '#B8860B', isInnerX: true }
+    { score: 1,   fraction: 1.00, color: '#FFFFFF', stroke: '#000000' },
+    { score: 2,   fraction: 0.90, color: '#FFFFFF', stroke: '#000000' },
+    { score: 3,   fraction: 0.80, color: '#1E293B', stroke: '#000000' },
+    { score: 4,   fraction: 0.70, color: '#1E293B', stroke: '#000000' },
+    { score: 5,   fraction: 0.60, color: '#00D2FF', stroke: '#000000' },
+    { score: 6,   fraction: 0.50, color: '#00D2FF', stroke: '#000000' },
+    { score: 7,   fraction: 0.40, color: '#FF3B30', stroke: '#000000' },
+    { score: 8,   fraction: 0.30, color: '#FF3B30', stroke: '#000000' },
+    { score: 9,   fraction: 0.20, color: '#FFCC00', stroke: '#B8860B' },
+    { score: 10,  fraction: 0.10, color: '#FFCC00', stroke: '#B8860B' },
+    { score: 'X', fraction: 0.05, color: '#F59E0B', stroke: '#B8860B' }
   ];
 
   function createRingsSvg() {
     const frag = document.createDocumentFragment();
-    const numRings = rings.length;
     const maxR = state.svgRadius;
 
-    for (let i = 0; i < numRings; i++) {
+    for (let i = 0; i < rings.length; i++) {
       const ring = rings[i];
-      let r = maxR * ((numRings - i) / numRings);
-      if (ring.isInnerX) {
-        r = (maxR / numRings) * 0.5;
-      }
+      const r = maxR * ring.fraction;
 
       const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       circle.setAttribute('cx', '200');
@@ -99,20 +96,28 @@ function initTargetStudio() {
 
   function calculateScore(dxMm, dyMm) {
     const distMm = Math.sqrt(dxMm * dxMm + dyMm * dyMm);
-    const ringWidthMm = state.radiusMm / (rings.length - 1);
-    const innerXR = ringWidthMm * 0.5;
+    const halfArrowMm = 2.75; // ~5.5mm carbon shaft line-cutter allowance
+    const effectiveDistMm = Math.max(0, distMm - halfArrowMm);
+    const ringWidthMm = state.radiusMm / 10; // 20mm per ring on WA 40cm
+    const innerXR = ringWidthMm * 0.5;       // 10mm X-ring radius
 
-    if (distMm <= innerXR) return { score: 'X', distMm };
-    if (distMm <= ringWidthMm) return { score: '10', distMm };
+    if (effectiveDistMm <= innerXR) return { score: 'X', distMm };
+    if (effectiveDistMm <= ringWidthMm) return { score: '10', distMm };
 
-    const ringIndex = Math.floor(distMm / ringWidthMm);
-    const points = 10 - ringIndex;
-
-    if (points >= 1) {
-      return { score: String(points), distMm };
-    } else {
-      return { score: 'M', distMm };
+    for (let pts = 9; pts >= 1; pts--) {
+      const ringRadius = ringWidthMm * (11 - pts);
+      if (effectiveDistMm <= ringRadius) {
+        return { score: String(pts), distMm };
+      }
     }
+    return { score: 'M', distMm };
+  }
+
+  function pillClassForScore(sc) {
+    if (sc === 'X' || sc === '10' || sc === '9') return 'arrow-pill gold';
+    if (sc === '8' || sc === '7') return 'arrow-pill red';
+    if (sc === '6' || sc === '5') return 'arrow-pill blue';
+    return 'arrow-pill white';
   }
 
   function renderArrows() {
@@ -126,13 +131,12 @@ function initTargetStudio() {
       const cx = 200 + (arr.x * mmToSvg);
       const cy = 200 + (arr.y * mmToSvg);
 
-      // Arrow on main target
       const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       circle.setAttribute('cx', cx);
       circle.setAttribute('cy', cy);
       circle.setAttribute('r', '4.5');
       circle.setAttribute('fill', '#0A0D14');
-      circle.setAttribute('stroke', arr.score === 'X' || arr.score === '10' ? '#FFCC00' : '#FF3B30');
+      circle.setAttribute('stroke', (arr.score === 'X' || arr.score === '10' || arr.score === '9') ? '#FFCC00' : '#00D2FF');
       circle.setAttribute('stroke-width', '2');
 
       const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
@@ -144,12 +148,9 @@ function initTargetStudio() {
       arrowsLayer.appendChild(circle);
       arrowsLayer.appendChild(dot);
 
-      // Mirror arrow in magnifier
       if (magArrowsGroup) {
-        const magCircle = circle.cloneNode(true);
-        const magDot = dot.cloneNode(true);
-        magArrowsGroup.appendChild(magCircle);
-        magArrowsGroup.appendChild(magDot);
+        magArrowsGroup.appendChild(circle.cloneNode(true));
+        magArrowsGroup.appendChild(dot.cloneNode(true));
       }
     });
 
@@ -169,16 +170,15 @@ function initTargetStudio() {
       const stpSvgY = 200 + (meanY * mmToSvg);
       const radiusSvg = Math.max(maxR * mmToSvg, 6);
 
-      const ellipse = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-      ellipse.setAttribute('cx', stpSvgX);
-      ellipse.setAttribute('cy', stpSvgY);
-      ellipse.setAttribute('rx', radiusSvg * 1.2);
-      ellipse.setAttribute('ry', radiusSvg * 0.9);
-      ellipse.setAttribute('fill', 'rgba(0, 210, 255, 0.12)');
-      ellipse.setAttribute('stroke', '#00D2FF');
-      ellipse.setAttribute('stroke-width', '1.5');
-      ellipse.setAttribute('stroke-dasharray', '4 2');
-      analyticsLayer.appendChild(ellipse);
+      const groupCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      groupCircle.setAttribute('cx', stpSvgX);
+      groupCircle.setAttribute('cy', stpSvgY);
+      groupCircle.setAttribute('r', radiusSvg);
+      groupCircle.setAttribute('fill', 'rgba(0, 210, 255, 0.12)');
+      groupCircle.setAttribute('stroke', '#00D2FF');
+      groupCircle.setAttribute('stroke-width', '1.5');
+      groupCircle.setAttribute('stroke-dasharray', '4 2');
+      analyticsLayer.appendChild(groupCircle);
 
       const cross = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       const l1 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
@@ -198,10 +198,12 @@ function initTargetStudio() {
       stpCoords.textContent = `${meanX >= 0 ? '+' : ''}${meanX.toFixed(1)} ${isEn ? 'mm' : 'мм'}, ${meanY >= 0 ? '+' : ''}${meanY.toFixed(1)} ${isEn ? 'mm' : 'мм'}`;
       groupRadius.textContent = `${maxR.toFixed(1)} ${isEn ? 'mm' : 'мм'}`;
 
-      const xClicks = (Math.abs(meanX) / 2.5).toFixed(1);
-      const yClicks = (Math.abs(meanY) / 2.5).toFixed(1);
-      const xDir = meanX > 0 ? (isEn ? '← Left' : '← Влево') : (isEn ? '→ Right' : '→ Вправо');
-      const yDir = meanY > 0 ? (isEn ? '↑ Up' : '↑ Вверх') : (isEn ? '↓ Down' : '↓ Вниз');
+      // Archery "chase the arrow" sight rule: ~4.24mm shift per 0.2mm sight click at 18m (0.85m extension)
+      const mmPerClickAt18m = 4.24;
+      const xClicks = (Math.abs(meanX) / mmPerClickAt18m).toFixed(1);
+      const yClicks = (Math.abs(meanY) / mmPerClickAt18m).toFixed(1);
+      const xDir = meanX >= 0 ? (isEn ? '→ Right' : '→ Вправо') : (isEn ? '← Left' : '← Влево');
+      const yDir = meanY >= 0 ? (isEn ? '↓ Down' : '↓ Вниз') : (isEn ? '↑ Up' : '↑ Вверх');
       const clickWord = isEn ? 'clicks' : 'кл.';
       sightClicksText.textContent = `${xDir} ${xClicks} ${clickWord} • ${yDir} ${yClicks} ${clickWord} (${isEn ? 'for 18m' : 'на 18м'})`;
     } else {
@@ -228,10 +230,7 @@ function initTargetStudio() {
       if (i < state.arrows.length) {
         const sc = state.arrows[i].score;
         span.textContent = sc;
-        if (sc === 'X' || sc === '10') span.className = 'arrow-pill gold';
-        else if (sc === '9' || sc === '8') span.className = 'arrow-pill red';
-        else if (sc === '7' || sc === '6') span.className = 'arrow-pill blue';
-        else span.className = 'arrow-pill white';
+        span.className = pillClassForScore(sc);
       } else {
         span.textContent = '—';
         span.className = 'arrow-pill empty';
@@ -240,7 +239,6 @@ function initTargetStudio() {
     }
   }
 
-  // Pointer Interaction
   targetSvgBox.addEventListener('pointerdown', (e) => {
     const rect = targetSvg.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
@@ -271,7 +269,6 @@ function initTargetStudio() {
     renderArrows();
   });
 
-  // Loupe Follow with exact mathematical alignment (ZOOM = 2.5)
   const LOUPE_ZOOM = 2.5;
 
   targetSvgBox.addEventListener('pointermove', (e) => {
@@ -298,7 +295,6 @@ function initTargetStudio() {
     magScoreBadge.textContent = res.score;
 
     if (magContentGroup) {
-      // Loupe center is (80, 80). Map (svgX, svgY) from 400x400 space directly to (80, 80)
       magContentGroup.setAttribute('transform', `translate(80, 80) scale(${LOUPE_ZOOM}) translate(${-svgX}, ${-svgY})`);
     }
   });
@@ -309,11 +305,14 @@ function initTargetStudio() {
 
   if (randomSeriesBtn) {
     randomSeriesBtn.addEventListener('click', () => {
-      state.arrows = [
-        { x: (Math.random() - 0.5) * 8, y: (Math.random() - 0.5) * 8, score: 'X', distMm: 3.5 },
-        { x: (Math.random() - 0.5) * 12, y: (Math.random() - 0.5) * 12, score: '10', distMm: 6.2 },
-        { x: (Math.random() - 0.5) * 18, y: (Math.random() - 0.5) * 18, score: '9', distMm: 11.0 }
-      ];
+      const generated = [];
+      for (let i = 0; i < 3; i++) {
+        const x = (Math.random() - 0.5) * 32;
+        const y = (Math.random() - 0.5) * 32;
+        const res = calculateScore(x, y);
+        generated.push({ x, y, score: res.score, distMm: res.distMm });
+      }
+      state.arrows = generated;
       renderArrows();
     });
   }
