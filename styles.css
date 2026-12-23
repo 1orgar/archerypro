@@ -1414,54 +1414,6 @@ body {
   border-color: rgba(255, 55, 95, 0.45);
 }
 
-/* --- Next-Gen Offline AI Roadmap Preview --- */
-.roadmap-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
-.roadmap-card {
-  background: linear-gradient(165deg, rgba(18, 25, 42, 0.85) 0%, rgba(9, 13, 22, 0.95) 100%);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-xl);
-  padding: 32px;
-  position: relative;
-}
-
-.roadmap-card.v12 {
-  border-color: rgba(0, 210, 255, 0.32);
-}
-
-.roadmap-card.v13 {
-  border-color: rgba(255, 214, 10, 0.32);
-}
-
-.roadmap-card h3 {
-  font-size: 1.45rem;
-  font-weight: 800;
-  margin: 12px 0 16px;
-}
-
-.roadmap-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.roadmap-list li {
-  display: flex;
-  gap: 10px;
-  font-size: 0.93rem;
-  color: #CBD5E1;
-  line-height: 1.5;
-}
-
-.roadmap-list li strong {
-  color: #FFFFFF;
-}
-
 /* --- Legacy / Policy / Support Classes Kept Compatible --- */
 .apps-grid {
   display: grid;
@@ -1580,8 +1532,7 @@ body {
   .showcase-panel,
   .target-box,
   .scatt-grid,
-  .tools-grid,
-  .roadmap-grid {
+  .tools-grid {
     grid-template-columns: 1fr;
   }
   .bento-grid {
